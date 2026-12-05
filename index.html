@@ -431,7 +431,7 @@
           <div class="hero-actions">
             <button class="btn-hero-gold" onclick="switchTab('attendance')">📋 Take Attendance</button>
             <button class="btn-hero-glass" onclick="switchTab('programs')">📚 Explore Programs</button>
-            <button class="btn-hero-glass" onclick="switchTab('dashboard')">🔒 Admin Dashboard</button>
+            <button class="btn-hero-glass" onclick="openPinModal('dashboard')">🔒 Admin Dashboard</button>
           </div>
         </div>
       </div>
@@ -675,7 +675,10 @@
       document.getElementById("app-iframe").src = "";
     }
 
-    function openPinModal() {
+    let pendingPinAction = null;
+
+    function openPinModal(action) {
+      pendingPinAction = action;
       document.getElementById("pin-input").value = "";
       document.getElementById("pin-modal").style.display = "flex";
       setTimeout(() => document.getElementById("pin-input").focus(), 100);
@@ -685,7 +688,11 @@
       const entered = document.getElementById("pin-input").value;
       if (entered === ADMIN_PIN) {
         closeModal("pin-modal");
-        openAdminSettings();
+        if (pendingPinAction === "dashboard") {
+          switchTab("dashboard");
+        } else {
+          openAdminSettings();
+        }
       } else {
         alert("Incorrect PIN!");
       }
