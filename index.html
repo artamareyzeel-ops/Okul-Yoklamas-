@@ -256,6 +256,25 @@
       padding-left: 12px;
       border-left: 4px solid var(--gold-500);
     }
+    .section-back-btn {
+      background: var(--navy-900);
+      color: var(--gold-100);
+      border: 1.5px solid var(--gold-500);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(11, 19, 43, 0.12);
+    }
+    .section-back-btn:hover {
+      background: var(--gold-500);
+      color: var(--navy-950);
+    }
     .card-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
@@ -446,7 +465,7 @@
 
     <!-- LIST SECTION (ATTENDANCE / PROGRAMS / DASHBOARD) -->
     <div id="list-section" style="display: none;">
-      <div class="section-header">
+      <div class="section-header">         <div class="section-title" id="current-section-title">Attendance</div>         <button class="section-back-btn" onclick="switchTab('home')">← Back</button>       </div>
         <div class="section-title" id="current-section-title">Attendance</div>
       </div>
       <div class="card-grid" id="card-container"></div>
