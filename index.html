@@ -208,7 +208,7 @@
     .quote-card {
       background: var(--surface);
       border-radius: 20px;
-      padding: 28px 24px;
+      padding: 28px 24px 22px;
       text-align: center;
       border: 1px solid var(--border);
       border-top: 4px solid var(--gold-500);
@@ -232,6 +232,7 @@
       line-height: 1.65;
       max-width: 680px;
       margin: 0 auto 14px;
+      transition: opacity 0.3s ease;
     }
     .quote-author {
       font-size: 0.84rem;
@@ -240,6 +241,27 @@
       letter-spacing: 0.6px;
       text-transform: uppercase;
     }
+    .quote-nav {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .quote-nav-btn {
+      background: #f1f5f9;
+      color: var(--navy-900);
+      border: 1px solid var(--border);
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: 0.2s;
+    }
+    .quote-nav-btn:hover { background: var(--navy-900); color: var(--gold-100); border-color: var(--gold-500); }
+    .quote-counter { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
 
     /* LIST SECTION (ATTENDANCE / PROGRAMS / DASHBOARD) */
     .section-header {
@@ -271,10 +293,8 @@
       gap: 6px;
       box-shadow: 0 4px 10px rgba(11, 19, 43, 0.12);
     }
-    .section-back-btn:hover {
-      background: var(--gold-500);
-      color: var(--navy-950);
-    }
+    .section-back-btn:hover { background: var(--gold-500); color: var(--navy-950); }
+
     .card-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
@@ -458,13 +478,17 @@
       <!-- QUOTE / KATA MUTIARA -->
       <div class="quote-card">
         <div class="quote-mark">&ldquo;</div>
-        <p class="quote-text" id="quote-text">Seeking knowledge is an obligation upon every Muslim. Let discipline and sincerity guide every step we take today.</p>
-        <div class="quote-author" id="quote-author">— Jhenaidah Farukiye Smart Madrasha</div>
+        <p class="quote-text" id="quote-text"></p>
+        <div class="quote-author" id="quote-author"></div>
+        <div class="quote-nav" id="quote-nav">
+          <button class="quote-nav-btn" onclick="changeQuote(-1)">&lsaquo;</button>
+          <span class="quote-counter" id="quote-counter">1 / 1</span>
+          <button class="quote-nav-btn" onclick="changeQuote(1)">&rsaquo;</button>
+        </div>
       </div>
     </div>
 
     <!-- LIST SECTION (ATTENDANCE / PROGRAMS / DASHBOARD) -->
-   <!-- LIST SECTION (ATTENDANCE / PROGRAMS / DASHBOARD) -->
     <div id="list-section" style="display: none;">
       <div class="section-header">
         <div class="section-title" id="current-section-title">Attendance</div>
@@ -490,10 +514,10 @@
   <div class="modal-overlay" id="pin-modal">
     <div class="modal-box" style="max-width: 350px; text-align: center;">
       <div class="modal-header">
-        <h2>🔒 Administrator Settings</h2>
+        <h2>🔒 Administrator Access</h2>
         <button class="close-btn" onclick="closeModal('pin-modal')">&times;</button>
       </div>
-      <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px;">Enter Admin PIN to edit portal:</p>
+      <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px;">Enter Admin PIN to continue:</p>
       <div class="form-group">
         <input type="password" id="pin-input" placeholder="Enter PIN" style="text-align: center; font-size: 1.2rem; letter-spacing: 4px;">
       </div>
@@ -527,14 +551,11 @@
       </div>
 
       <hr style="margin: 14px 0; border: none; border-top: 1px solid #e2e8f0;">
-      <div class="form-group">
-        <label>Inspirational Quote (Kata-Kata Mutiara)</label>
-        <textarea id="edit-quote-text" rows="3"></textarea>
-      </div>
-      <div class="form-group">
-        <label>Quote Author / Source</label>
-        <input type="text" id="edit-quote-author" placeholder="— Author Name">
-      </div>
+      <label style="font-size: 0.84rem; font-weight: 700; color: var(--navy-900); display:block; margin-bottom:8px;">
+        Inspirational Quotes / Kata-Kata Mutiara (▲ / ▼)
+      </label>
+      <div id="edit-quotes-list"></div>
+      <button class="mini-btn" onclick="addQuote()" style="margin-bottom: 14px;">+ Add Quote</button>
 
       <hr style="margin: 14px 0; border: none; border-top: 1px solid #e2e8f0;">
       <label style="font-size: 0.84rem; font-weight: 700; color: var(--navy-900); display:block; margin-bottom:8px;">
@@ -552,7 +573,7 @@
 
       <hr style="margin: 14px 0; border: none; border-top: 1px solid #e2e8f0;">
       <label style="font-size: 0.84rem; font-weight: 700; color: var(--navy-900); display:block; margin-bottom:8px;">
-        Admin Dashboard & Google Sheet Links (▲ / ▼)
+        Admin Dashboard Links (▲ / ▼)
       </label>
       <div id="edit-dashboard-list"></div>
       <button class="mini-btn" onclick="addItem('dashboard')" style="margin-bottom: 14px;">+ Add Dashboard Link</button>
@@ -580,10 +601,14 @@
       logoUrl: "",
       home: {
         heroTitle: "Welcome to Jhenaidah Farukiye",
-        heroBgUrl: "banner.jpg",
-        quoteText: "Seeking knowledge is an obligation upon every Muslim. Let discipline and sincerity guide every step we take today.",
-        quoteAuthor: "— Jhenaidah Farukiye Smart Madrasha"
+        heroBgUrl: "banner.jpg"
       },
+      quotes: [
+        {
+          text: "Seeking knowledge is an obligation upon every Muslim. Let discipline and sincerity guide every step we take today.",
+          author: "— Jhenaidah Farukiye Smart Madrasha"
+        }
+      ],
       attendance: [
         { name: "CLASS 6",  sub: "Daily Attendance", icon: "6",  url: SCRIPT_URL + "?kelas=CLASS 6",  external: false },
         { name: "CLASS 7",  sub: "Daily Attendance", icon: "7",  url: SCRIPT_URL + "?kelas=CLASS 7",  external: false },
@@ -601,8 +626,15 @@
       ]
     };
 
-    let config = JSON.parse(localStorage.getItem("jsaf_portal_config_v4")) || JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    let config = JSON.parse(localStorage.getItem("jsaf_portal_config_v5")) || JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    if (!config.quotes || !Array.isArray(config.quotes) || config.quotes.length === 0) {
+      config.quotes = JSON.parse(JSON.stringify(DEFAULT_CONFIG.quotes));
+    }
+
     let currentTab = "home";
+    let pendingPinAction = null;
+    let currentQuoteIdx = 0;
+    let quoteTimer = null;
 
     function updateClock() {
       const now = new Date();
@@ -611,6 +643,40 @@
     }
     setInterval(updateClock, 1000);
     updateClock();
+
+    function renderQuote() {
+      const list = config.quotes;
+      if (!list || list.length === 0) return;
+      if (currentQuoteIdx >= list.length) currentQuoteIdx = 0;
+      if (currentQuoteIdx < 0) currentQuoteIdx = list.length - 1;
+
+      document.getElementById("quote-text").textContent = list[currentQuoteIdx].text;
+      document.getElementById("quote-author").textContent = list[currentQuoteIdx].author;
+
+      const nav = document.getElementById("quote-nav");
+      if (list.length > 1) {
+        nav.style.display = "flex";
+        document.getElementById("quote-counter").textContent = (currentQuoteIdx + 1) + " / " + list.length;
+      } else {
+        nav.style.display = "none";
+      }
+    }
+
+    function changeQuote(dir) {
+      currentQuoteIdx += dir;
+      renderQuote();
+      resetQuoteTimer();
+    }
+
+    function resetQuoteTimer() {
+      if (quoteTimer) clearInterval(quoteTimer);
+      if (config.quotes && config.quotes.length > 1) {
+        quoteTimer = setInterval(() => {
+          currentQuoteIdx++;
+          renderQuote();
+        }, 7000);
+      }
+    }
 
     function renderPortal() {
       document.getElementById("site-title").textContent = config.title;
@@ -623,8 +689,6 @@
       }
 
       document.getElementById("hero-title").textContent = config.home.heroTitle;
-      document.getElementById("quote-text").textContent = config.home.quoteText;
-      document.getElementById("quote-author").textContent = config.home.quoteAuthor;
 
       const heroBanner = document.getElementById("hero-banner");
       if (config.home.heroBgUrl && config.home.heroBgUrl.trim() !== "") {
@@ -633,6 +697,8 @@
         heroBanner.style.backgroundImage = "none";
       }
 
+      renderQuote();
+      resetQuoteTimer();
       switchTab(currentTab);
     }
 
@@ -695,8 +761,6 @@
       document.getElementById("app-iframe").src = "";
     }
 
-    let pendingPinAction = null;
-
     function openPinModal(action) {
       pendingPinAction = action;
       document.getElementById("pin-input").value = "";
@@ -731,12 +795,53 @@
       document.getElementById("edit-logo").value = config.logoUrl || "";
       document.getElementById("edit-hero-title").value = config.home.heroTitle;
       document.getElementById("edit-hero-bg").value = config.home.heroBgUrl || "";
-      document.getElementById("edit-quote-text").value = config.home.quoteText;
-      document.getElementById("edit-quote-author").value = config.home.quoteAuthor;
+      renderEditQuotes();
       renderEditList("attendance");
       renderEditList("programs");
       renderEditList("dashboard");
       document.getElementById("admin-modal").style.display = "flex";
+    }
+
+    function renderEditQuotes() {
+      const box = document.getElementById("edit-quotes-list");
+      box.innerHTML = "";
+      config.quotes.forEach((q, idx) => {
+        const row = document.createElement("div");
+        row.className = "edit-item-row";
+        row.innerHTML = `
+          <textarea rows="2" placeholder="Quote text..." style="width:100%; padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.84rem;" onchange="config.quotes[${idx}].text=this.value">${q.text}</textarea>
+          <div class="edit-item-top">
+            <input type="text" value="${q.author}" placeholder="— Author Name" onchange="config.quotes[${idx}].author=this.value">
+            <button class="mini-btn" onclick="moveQuote(${idx}, -1)">▲</button>
+            <button class="mini-btn" onclick="moveQuote(${idx}, 1)">▼</button>
+            <button class="mini-btn del" onclick="deleteQuote(${idx})">✕</button>
+          </div>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    function addQuote() {
+      config.quotes.push({ text: "Write your inspirational quote here...", author: "— Author" });
+      renderEditQuotes();
+    }
+
+    function moveQuote(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= config.quotes.length) return;
+      const temp = config.quotes[idx];
+      config.quotes[idx] = config.quotes[target];
+      config.quotes[target] = temp;
+      renderEditQuotes();
+    }
+
+    function deleteQuote(idx) {
+      if (config.quotes.length <= 1) {
+        alert("At least one quote must remain.");
+        return;
+      }
+      config.quotes.splice(idx, 1);
+      renderEditQuotes();
     }
 
     function renderEditList(type) {
@@ -783,9 +888,7 @@
       config.logoUrl = document.getElementById("edit-logo").value;
       config.home.heroTitle = document.getElementById("edit-hero-title").value;
       config.home.heroBgUrl = document.getElementById("edit-hero-bg").value;
-      config.home.quoteText = document.getElementById("edit-quote-text").value;
-      config.home.quoteAuthor = document.getElementById("edit-quote-author").value;
-      localStorage.setItem("jsaf_portal_config_v4", JSON.stringify(config));
+      localStorage.setItem("jsaf_portal_config_v5", JSON.stringify(config));
       renderPortal();
       closeModal("admin-modal");
       alert("Changes saved on this device!");
