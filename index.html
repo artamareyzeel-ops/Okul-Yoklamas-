@@ -401,7 +401,7 @@
       <button class="tab-btn active" id="tab-home" onclick="switchTab('home')">🏠 <span id="lbl-home">Home</span></button>
       <button class="tab-btn" id="tab-attendance" onclick="switchTab('attendance')">📋 <span id="lbl-attendance">Attendance</span></button>
       <button class="tab-btn" id="tab-programs" onclick="switchTab('programs')">📚 <span id="lbl-programs">Programs</span></button>
-      <button class="tab-btn" id="tab-dashboard" onclick="openPinModal('dashboard')">🔒 <span id="lbl-dashboard">Admin Dashboard</span></button>
+      <button class="tab-btn" id="tab-dashboard" onclick="openViewer(config.menus.dashboard, config.dashboardUrl)">🔒 <span id="lbl-dashboard">Admin Dashboard</span></button>
     </div>
   </div>
 
@@ -443,7 +443,7 @@
           <p>Access weekly class schedules, institutional routines, and important academic calendars.</p>
           <span class="feature-link">Explore Programs →</span>
         </div>
-        <div class="feature-card" onclick="openPinModal('dashboard')">
+        <div class="feature-card" onclick="openViewer(config.menus.dashboard, config.dashboardUrl)">
           <div class="feature-icon">🔒</div>
           <h3>Admin Dashboard</h3>
           <p>Protected live analytics, WhatsApp summary reports, and management tools for staff.</p>
