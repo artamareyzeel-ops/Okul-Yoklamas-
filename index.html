@@ -34,7 +34,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* TOP HEADER */
     header {
       background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
       color: var(--surface);
@@ -84,7 +83,6 @@
     }
     .admin-btn:hover { background: var(--gold-500); color: var(--navy-950); }
 
-    /* SIMPLE NAVIGATION BAR (HOME ONLY) */
     .nav-wrap {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -112,7 +110,6 @@
     }
     .tab-btn:hover { background: var(--navy-800); }
 
-    /* MAIN CONTAINER */
     main {
       max-width: 900px;
       width: 100%;
@@ -121,7 +118,6 @@
       flex: 1;
     }
 
-    /* NOTICE BOARD BANNER */
     #notice-banner {
       display: none;
       background: linear-gradient(135deg, #fffbeb, #fef3c7);
@@ -137,7 +133,6 @@
       animation: fadeUpSpring 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* HERO BANNER */
     .hero-card {
       position: relative;
       border-radius: 22px;
@@ -198,10 +193,10 @@
       background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
       color: var(--navy-950);
       border: none;
-      padding: 13px 16px;
+      padding: 13px 14px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: 0.2s;
       box-shadow: 0 6px 16px rgba(212, 175, 55, 0.28);
@@ -218,10 +213,10 @@
       background: rgba(255, 255, 255, 0.1);
       color: var(--surface);
       border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 13px 16px;
+      padding: 13px 14px;
       border-radius: 12px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: 0.2s;
       backdrop-filter: blur(8px);
@@ -229,7 +224,6 @@
     }
     .btn-hero-glass:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-2px); }
 
-    /* QUOTE / KATA MUTIARA SECTION */
     .quote-card {
       background: var(--surface);
       border-radius: 20px;
@@ -293,7 +287,6 @@
     .quote-nav-btn:hover { background: var(--navy-900); color: var(--gold-100); border-color: var(--gold-500); }
     .quote-counter { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
 
-    /* LIST SECTION (ATTENDANCE / PROGRAMS / DASHBOARD) */
     .section-header {
       display: flex;
       align-items: center;
@@ -365,7 +358,6 @@
     .card-title { font-weight: 700; font-size: 0.98rem; color: var(--navy-900); }
     .card-sub { font-size: 0.76rem; color: var(--text-muted); }
 
-    /* IFRAME FULLSCREEN VIEW */
     #app-viewer {
       display: none;
       position: fixed;
@@ -410,7 +402,6 @@
     .loader-text { font-size: 0.85rem; font-weight: 700; color: var(--navy-900); letter-spacing: 0.4px; }
     #app-iframe { width: 100%; flex: 1; border: none; }
 
-    /* MODALS */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -478,7 +469,6 @@
       border-top: 1px solid var(--border); background: var(--surface);
     }
 
-    /* === CREATIVE ROYAL ANIMATIONS === */
     @keyframes fadeUpSpring {
       0% { opacity: 0; transform: translateY(22px) scale(0.95); }
       70% { opacity: 1; transform: translateY(-3px) scale(1.01); }
@@ -521,7 +511,10 @@
       animation: floatDust linear infinite;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
+      .hero-actions { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
       .hero-card { padding: 26px 20px; }
       .hero-content h2 { font-size: 1.55rem; }
       .hero-actions { grid-template-columns: 1fr; }
@@ -531,7 +524,6 @@
 </head>
 <body>
 
-  <!-- HEADER -->
   <header>
     <div class="header-inner">
       <div class="brand" onclick="switchTab('home')">
@@ -545,18 +537,14 @@
     </div>
   </header>
 
-  <!-- NAVIGATION (HOME ONLY) -->
   <div class="nav-wrap">
     <div class="nav-tabs">
       <button class="tab-btn" onclick="switchTab('home')">🏠 Home</button>
     </div>
   </div>
 
-  <!-- MAIN CONTENT -->
   <main>
-    <!-- HOME SECTION -->
     <div id="home-section">
-      <!-- NOTICE BOARD BANNER -->
       <div id="notice-banner">
         📢 <span id="notice-banner-text"></span>
       </div>
@@ -570,15 +558,14 @@
           </div>
           <h2 id="hero-title">Welcome to Jhenaidah Farukiye</h2>
           <div class="hero-actions">
-         <button class="btn-hero-gold" onclick="switchTab('attendance')">📋 Take Attendance</button>
-         <button class="btn-hero-glass" onclick="switchTab('programs')">📚 Explore Programs</button>
-         <button class="btn-hero-glass" onclick="openViewer('Homework Monitor', SCRIPT_URL + '?page=homework')">📝 Homework</button>
-         <button class="btn-hero-glass" onclick="openPinModal('dashboard')">🔒 Admin Dashboard</button>
-       </div>
+            <button class="btn-hero-gold" onclick="switchTab('attendance')">📋 Take Attendance</button>
+            <button class="btn-hero-glass" onclick="switchTab('programs')">📚 Explore Programs</button>
+            <button class="btn-hero-glass" onclick="openViewer('Homework Monitor', SCRIPT_URL + '?page=homework')">📝 Homework</button>
+            <button class="btn-hero-glass" onclick="openPinModal('dashboard')">🔒 Admin Dashboard</button>
+          </div>
         </div>
       </div>
 
-      <!-- QUOTE / KATA MUTIARA -->
       <div class="quote-card">
         <div class="quote-mark">&ldquo;</div>
         <p class="quote-text" id="quote-text"></p>
@@ -591,7 +578,6 @@
       </div>
     </div>
 
-    <!-- LIST SECTION (ATTENDANCE / PROGRAMS / DASHBOARD) -->
     <div id="list-section" style="display: none;">
       <div class="section-header">
         <div class="section-title" id="current-section-title">Attendance</div>
@@ -603,7 +589,6 @@
 
   <footer>&copy; 2026 Jhenaidah Farukiye Smart Madrasha &bull; All Rights Reserved</footer>
 
-  <!-- FULLSCREEN APP VIEWER -->
   <div id="app-viewer">
     <div class="viewer-bar">
       <button class="back-btn" onclick="closeViewer()">← Back</button>
@@ -619,7 +604,6 @@
     </div>
   </div>
 
-  <!-- PIN MODAL -->
   <div class="modal-overlay" id="pin-modal">
     <div class="modal-box" style="max-width: 350px; text-align: center;">
       <div class="modal-header">
@@ -634,7 +618,6 @@
     </div>
   </div>
 
-  <!-- ADMIN SETTINGS MODAL -->
   <div class="modal-overlay" id="admin-modal">
     <div class="modal-box">
       <div class="modal-header">
@@ -701,14 +684,12 @@
     const SHEET_URL  = "https://docs.google.com/spreadsheets/d/1SBCD_s6-Aeol2XM9XkX3GCUW_aHH6nLFsn1wBiWimJ4/edit?usp=sharing";
     const ADMIN_PIN  = "1888"; // Ganti dengan PIN rahasia admin Anda
 
-    // Ambil link Sheet Terbaru secara otomatis
     let latestSheetUrl = SHEET_URL;
     fetch(SCRIPT_URL + "?page=latestSheetUrl")
       .then(res => res.json())
       .then(data => { if (data && data.url) latestSheetUrl = data.url; })
       .catch(() => {});
 
-    // Ambil Pengumuman (Notice Board) dari server
     fetch(SCRIPT_URL + "?page=getNotice")
       .then(res => res.json())
       .then(data => {
@@ -719,9 +700,6 @@
       })
       .catch(() => {});
 
-    // ============================================================
-    // 2. KONFIGURASI DEFAULT (BISA DIUBAH LEWAT PANEL ADMIN)
-    // ============================================================
     const DEFAULT_CONFIG = {
       title: "Jhenaidah Farukiye Smart Madrasha",
       subtitle: "Academic Management & Attendance Portal",
@@ -754,7 +732,7 @@
       ]
     };
 
-    let config = JSON.parse(localStorage.getItem("jsaf_portal_config_v7")) || JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    let config = JSON.parse(localStorage.getItem("jsaf_portal_config_v8")) || JSON.parse(JSON.stringify(DEFAULT_CONFIG));
     if (!config.quotes || !Array.isArray(config.quotes) || config.quotes.length === 0) {
       config.quotes = JSON.parse(JSON.stringify(DEFAULT_CONFIG.quotes));
     }
@@ -907,12 +885,6 @@
     }
 
     function openViewer(title, url) {
-      function hideLoader() {
-  const loader = document.getElementById("iframe-loader");
-  if (!loader) return;
-  loader.style.opacity = "0";
-  setTimeout(() => { loader.style.display = "none"; }, 350);
-}
       document.getElementById("viewer-title").textContent = title;
       const loader = document.getElementById("iframe-loader");
       loader.style.display = "flex";
@@ -1067,7 +1039,7 @@
       config.logoUrl = document.getElementById("edit-logo").value;
       config.home.heroTitle = document.getElementById("edit-hero-title").value;
       config.home.heroBgUrl = document.getElementById("edit-hero-bg").value;
-      localStorage.setItem("jsaf_portal_config_v7", JSON.stringify(config));
+      localStorage.setItem("jsaf_portal_config_v8", JSON.stringify(config));
       renderPortal();
       closeModal("admin-modal");
       alert("Changes saved on this device!");
