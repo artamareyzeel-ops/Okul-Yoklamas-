@@ -189,7 +189,7 @@
     }
     .hero-actions {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
     }
     .btn-hero-gold {
@@ -570,10 +570,11 @@
           </div>
           <h2 id="hero-title">Welcome to Jhenaidah Farukiye</h2>
           <div class="hero-actions">
-            <button class="btn-hero-gold" onclick="switchTab('attendance')">📋 Take Attendance</button>
-            <button class="btn-hero-glass" onclick="switchTab('programs')">📚 Explore Programs</button>
-            <button class="btn-hero-glass" onclick="openPinModal('dashboard')">🔒 Admin Dashboard</button>
-          </div>
+         <button class="btn-hero-gold" onclick="switchTab('attendance')">📋 Take Attendance</button>
+         <button class="btn-hero-glass" onclick="switchTab('programs')">📚 Explore Programs</button>
+         <button class="btn-hero-glass" onclick="openViewer('Homework Monitor', SCRIPT_URL + '?page=homework')">📝 Homework</button>
+         <button class="btn-hero-glass" onclick="openPinModal('dashboard')">🔒 Admin Dashboard</button>
+       </div>
         </div>
       </div>
 
