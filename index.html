@@ -632,7 +632,7 @@ dashboard: [
       ]
     };
 
-    let config = JSON.parse(localStorage.getItem("jsaf_portal_config_v5")) || JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    let config = JSON.parse(localStorage.getItem("jsaf_portal_config_v6")) || JSON.parse(JSON.stringify(DEFAULT_CONFIG));
     if (!config.quotes || !Array.isArray(config.quotes) || config.quotes.length === 0) {
       config.quotes = JSON.parse(JSON.stringify(DEFAULT_CONFIG.quotes));
     }
@@ -894,7 +894,7 @@ dashboard: [
       config.logoUrl = document.getElementById("edit-logo").value;
       config.home.heroTitle = document.getElementById("edit-hero-title").value;
       config.home.heroBgUrl = document.getElementById("edit-hero-bg").value;
-      localStorage.setItem("jsaf_portal_config_v5", JSON.stringify(config));
+      localStorage.setItem("jsaf_portal_config_v6", JSON.stringify(config));
       renderPortal();
       closeModal("admin-modal");
       alert("Changes saved on this device!");
