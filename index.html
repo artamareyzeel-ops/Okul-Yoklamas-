@@ -591,6 +591,11 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyD6IHl7kbXa4zoeh95Vwm0JOZ1TILhi9ItOw57oTFbp7weZFqhdXJSeSPyHOSajcEDWw/exec";
     const SHEET_URL  = "https://docs.google.com/spreadsheets/d/1SBCD_s6-Aeol2XM9XkX3GCUW_aHH6nLFsn1wBiWimJ4/edit?usp=sharing";
     const ADMIN_PIN  = "1888"; // Ganti dengan PIN rahasia admin Anda
+    let latestSheetUrl = SHEET_URL;
+    fetch(SCRIPT_URL + "?page=latestSheetUrl")
+      .then(res => res.json())
+      .then(data => { if (data && data.url) latestSheetUrl = data.url; })
+      .catch(() => {});
 
     // ============================================================
     // 2. KONFIGURASI DEFAULT (BISA DIUBAH LEWAT PANEL ADMIN)
@@ -732,7 +737,7 @@
         card.className = "card";
         card.onclick = () => {
           if (item.external || (item.url && item.url.includes("docs.google.com/spreadsheets"))) {
-            window.open(item.url, "_blank");
+            const targetUrl = (tab === "dashboard" && item.url.includes("docs.google.com/spreadsheets")) ? latestSheetUrl : item.url; window.open(targetUrl, "_blank");
           } else {
             openViewer(item.name, item.url);
           }
