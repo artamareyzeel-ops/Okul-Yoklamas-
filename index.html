@@ -134,6 +134,7 @@
       box-shadow: 0 16px 36px rgba(6, 11, 25, 0.18);
       border: 1px solid rgba(212, 175, 55, 0.35);
       margin-bottom: 22px;
+      animation: fadeUpSpring 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .hero-overlay {
       position: absolute;
@@ -176,6 +177,8 @@
       gap: 10px;
     }
     .btn-hero-gold {
+      position: relative;
+      overflow: hidden;
       background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
       color: var(--navy-950);
       border: none;
@@ -187,6 +190,12 @@
       transition: 0.2s;
       box-shadow: 0 6px 16px rgba(212, 175, 55, 0.28);
       text-align: center;
+    }
+    .btn-hero-gold::after {
+      content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.55), transparent);
+      transform: skewX(-25deg);
+      animation: shimmerSweep 4s ease-in-out infinite;
     }
     .btn-hero-gold:hover { transform: translateY(-2px); }
     .btn-hero-glass {
@@ -214,14 +223,17 @@
       border-top: 4px solid var(--gold-500);
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
       position: relative;
+      animation: fadeUpSpring 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
     }
     .quote-mark {
+      display: inline-block;
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 3rem;
       line-height: 0.6;
       color: var(--gold-500);
       opacity: 0.45;
       margin-bottom: 10px;
+      animation: pulseGlow 3.2s ease-in-out infinite;
     }
     .quote-text {
       font-family: 'Playfair Display', Georgia, serif;
@@ -232,7 +244,7 @@
       line-height: 1.65;
       max-width: 680px;
       margin: 0 auto 14px;
-      transition: opacity 0.3s ease;
+      transition: all 0.3s ease;
     }
     .quote-author {
       font-size: 0.84rem;
@@ -240,7 +252,9 @@
       color: var(--text-muted);
       letter-spacing: 0.6px;
       text-transform: uppercase;
+      transition: all 0.3s ease;
     }
+    .quote-fade { opacity: 0 !important; transform: translateY(8px); }
     .quote-nav {
       display: none;
       align-items: center;
@@ -310,18 +324,26 @@
       cursor: pointer;
       transition: 0.2s;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      opacity: 0;
+      animation: fadeUpSpring 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .card:hover {
       transform: translateY(-3px);
       box-shadow: 0 12px 24px rgba(11, 19, 43, 0.1);
       border-color: var(--gold-500);
     }
+    .card:active { transform: scale(0.96); }
     .card-icon {
       width: 52px; height: 52px; border-radius: 14px;
       background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
       color: var(--gold-100);
       display: flex; align-items: center; justify-content: center;
       font-size: 22px; font-weight: 700; overflow: hidden;
+      transition: 0.25s ease;
+    }
+    .card:hover .card-icon {
+      transform: scale(1.08) rotate(-3deg);
+      box-shadow: 0 8px 18px rgba(212, 175, 55, 0.35);
     }
     .card-icon img { width: 100%; height: 100%; object-fit: cover; }
     .card-title { font-weight: 700; font-size: 0.98rem; color: var(--navy-900); }
@@ -356,6 +378,20 @@
       cursor: pointer;
     }
     #viewer-title { font-weight: 600; font-size: 0.92rem; }
+    .viewer-body { position: relative; flex: 1; display: flex; width: 100%; }
+    #iframe-loader {
+      position: absolute; inset: 0; background: #f4f6fa;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px; z-index: 10; transition: opacity 0.35s ease;
+    }
+    .gold-spinner {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 4px solid rgba(11, 19, 43, 0.12);
+      border-top-color: var(--gold-500);
+      border-right-color: var(--navy-900);
+      animation: spinGold 0.85s linear infinite;
+    }
+    .loader-text { font-size: 0.85rem; font-weight: 700; color: var(--navy-900); letter-spacing: 0.4px; }
     #app-iframe { width: 100%; flex: 1; border: none; }
 
     /* MODALS */
@@ -379,6 +415,7 @@
       border-radius: 18px;
       padding: 22px;
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+      animation: modalPop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .modal-header {
       display: flex; justify-content: space-between; align-items: center;
@@ -392,6 +429,7 @@
     .form-group input, .form-group textarea {
       width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem;
     }
+    .shake-box { animation: shakeError 0.35s ease; border-color: #dc2626 !important; }
 
     .edit-item-row {
       background: #f8fafc;
@@ -422,6 +460,49 @@
     footer {
       text-align: center; padding: 16px; font-size: 0.76rem; color: var(--text-muted);
       border-top: 1px solid var(--border); background: var(--surface);
+    }
+
+    /* === CREATIVE ROYAL ANIMATIONS === */
+    @keyframes fadeUpSpring {
+      0% { opacity: 0; transform: translateY(22px) scale(0.95); }
+      70% { opacity: 1; transform: translateY(-3px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes shimmerSweep {
+      0% { left: -120%; }
+      40%, 100% { left: 150%; }
+    }
+    @keyframes floatDust {
+      0% { transform: translateY(0) scale(0.6); opacity: 0; }
+      25% { opacity: 0.85; }
+      80% { opacity: 0.4; }
+      100% { transform: translateY(-160px) translateX(18px) scale(1.1); opacity: 0; }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.45; }
+      50% { transform: scale(1.08); opacity: 0.85; }
+    }
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.88) translateY(15px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    @keyframes spinGold {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .gold-particles {
+      position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1;
+    }
+    .gold-dot {
+      position: absolute; bottom: -12px; border-radius: 50%;
+      background: radial-gradient(circle, #fff6d1 0%, #d4af37 65%, transparent 100%);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+      animation: floatDust linear infinite;
     }
 
     @media (max-width: 640px) {
@@ -507,7 +588,13 @@
       <span id="viewer-title">Loading...</span>
       <div style="width: 60px;"></div>
     </div>
-    <iframe id="app-iframe" allow="clipboard-write"></iframe>
+    <div class="viewer-body">
+      <div id="iframe-loader">
+        <div class="gold-spinner"></div>
+        <div class="loader-text">Opening Portal Module...</div>
+      </div>
+      <iframe id="app-iframe" allow="clipboard-write" onload="hideLoader()"></iframe>
+    </div>
   </div>
 
   <!-- PIN MODAL -->
@@ -591,6 +678,7 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyD6IHl7kbXa4zoeh95Vwm0JOZ1TILhi9ItOw57oTFbp7weZFqhdXJSeSPyHOSajcEDWw/exec";
     const SHEET_URL  = "https://docs.google.com/spreadsheets/d/1SBCD_s6-Aeol2XM9XkX3GCUW_aHH6nLFsn1wBiWimJ4/edit?usp=sharing";
     const ADMIN_PIN  = "1888"; // Ganti dengan PIN rahasia admin Anda
+
     let latestSheetUrl = SHEET_URL;
     fetch(SCRIPT_URL + "?page=latestSheetUrl")
       .then(res => res.json())
@@ -626,7 +714,7 @@
         { name: "Class Schedule", sub: "Weekly Timetable", icon: "📅", url: SCRIPT_URL, external: false },
         { name: "Academic Calendar", sub: "School Programs", icon: "🗓️", url: SCRIPT_URL, external: false }
       ],
-dashboard: [
+      dashboard: [
         { name: "Absence Control", sub: "Monitor NO / SICK / EXCUSED", icon: "🛡️", url: SCRIPT_URL + "?page=dashboard", external: false },
         { name: "Google Sheet Database", sub: "Open Latest Sheet", icon: "📑", url: SHEET_URL, external: true }
       ]
@@ -650,6 +738,25 @@ dashboard: [
     setInterval(updateClock, 1000);
     updateClock();
 
+    function initGoldParticles() {
+      const hero = document.getElementById("hero-banner");
+      if (!hero || hero.querySelector(".gold-particles")) return;
+      const wrap = document.createElement("div");
+      wrap.className = "gold-particles";
+      for (let i = 0; i < 16; i++) {
+        const dot = document.createElement("span");
+        dot.className = "gold-dot";
+        const size = (Math.random() * 4 + 2.5).toFixed(1);
+        dot.style.width = size + "px";
+        dot.style.height = size + "px";
+        dot.style.left = (Math.random() * 100).toFixed(1) + "%";
+        dot.style.animationDuration = (Math.random() * 5 + 5).toFixed(1) + "s";
+        dot.style.animationDelay = (Math.random() * 5).toFixed(1) + "s";
+        wrap.appendChild(dot);
+      }
+      hero.insertBefore(wrap, hero.firstChild);
+    }
+
     function renderQuote() {
       const list = config.quotes;
       if (!list || list.length === 0) return;
@@ -669,8 +776,16 @@ dashboard: [
     }
 
     function changeQuote(dir) {
-      currentQuoteIdx += dir;
-      renderQuote();
+      const qt = document.getElementById("quote-text");
+      const qa = document.getElementById("quote-author");
+      qt.classList.add("quote-fade");
+      qa.classList.add("quote-fade");
+      setTimeout(() => {
+        currentQuoteIdx += dir;
+        renderQuote();
+        qt.classList.remove("quote-fade");
+        qa.classList.remove("quote-fade");
+      }, 220);
       resetQuoteTimer();
     }
 
@@ -678,8 +793,7 @@ dashboard: [
       if (quoteTimer) clearInterval(quoteTimer);
       if (config.quotes && config.quotes.length > 1) {
         quoteTimer = setInterval(() => {
-          currentQuoteIdx++;
-          renderQuote();
+          changeQuote(1);
         }, 7000);
       }
     }
@@ -733,12 +847,14 @@ dashboard: [
       container.innerHTML = "";
 
       const items = config[tab] || [];
-      items.forEach(item => {
+      items.forEach((item, idx) => {
         const card = document.createElement("div");
         card.className = "card";
+        card.style.animationDelay = (idx * 0.06) + "s";
         card.onclick = () => {
           if (item.external || (item.url && item.url.includes("docs.google.com/spreadsheets"))) {
-            const targetUrl = (tab === "dashboard" && item.url.includes("docs.google.com/spreadsheets")) ? latestSheetUrl : item.url; window.open(targetUrl, "_blank");
+            const targetUrl = (tab === "dashboard" && item.url.includes("docs.google.com/spreadsheets")) ? latestSheetUrl : item.url;
+            window.open(targetUrl, "_blank");
           } else {
             openViewer(item.name, item.url);
           }
@@ -758,8 +874,18 @@ dashboard: [
 
     function openViewer(title, url) {
       document.getElementById("viewer-title").textContent = title;
+      const loader = document.getElementById("iframe-loader");
+      loader.style.display = "flex";
+      loader.style.opacity = "1";
       document.getElementById("app-iframe").src = url;
       document.getElementById("app-viewer").style.display = "flex";
+    }
+
+    function hideLoader() {
+      const loader = document.getElementById("iframe-loader");
+      if (!loader) return;
+      loader.style.opacity = "0";
+      setTimeout(() => { loader.style.display = "none"; }, 350);
     }
 
     function closeViewer() {
@@ -769,14 +895,17 @@ dashboard: [
 
     function openPinModal(action) {
       pendingPinAction = action;
-      document.getElementById("pin-input").value = "";
+      const inp = document.getElementById("pin-input");
+      inp.value = "";
+      inp.placeholder = "Enter PIN";
+      inp.classList.remove("shake-box");
       document.getElementById("pin-modal").style.display = "flex";
-      setTimeout(() => document.getElementById("pin-input").focus(), 100);
+      setTimeout(() => inp.focus(), 100);
     }
 
     function verifyPin() {
-      const entered = document.getElementById("pin-input").value;
-      if (entered === ADMIN_PIN) {
+      const inp = document.getElementById("pin-input");
+      if (inp.value === ADMIN_PIN) {
         closeModal("pin-modal");
         if (pendingPinAction === "dashboard") {
           switchTab("dashboard");
@@ -784,7 +913,11 @@ dashboard: [
           openAdminSettings();
         }
       } else {
-        alert("Incorrect PIN!");
+        inp.classList.remove("shake-box");
+        void inp.offsetWidth;
+        inp.classList.add("shake-box");
+        inp.value = "";
+        inp.placeholder = "Wrong PIN! Try again";
       }
     }
 
@@ -908,6 +1041,7 @@ dashboard: [
       });
     }
 
+    initGoldParticles();
     renderPortal();
   </script>
 </body>
