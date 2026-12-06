@@ -907,6 +907,12 @@
     }
 
     function openViewer(title, url) {
+      function hideLoader() {
+  const loader = document.getElementById("iframe-loader");
+  if (!loader) return;
+  loader.style.opacity = "0";
+  setTimeout(() => { loader.style.display = "none"; }, 350);
+}
       document.getElementById("viewer-title").textContent = title;
       const loader = document.getElementById("iframe-loader");
       loader.style.display = "flex";
