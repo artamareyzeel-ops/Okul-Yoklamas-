@@ -121,6 +121,22 @@
       flex: 1;
     }
 
+    /* NOTICE BOARD BANNER */
+    #notice-banner {
+      display: none;
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 1.5px solid var(--gold-500);
+      border-left: 5px solid var(--gold-500);
+      color: var(--navy-900);
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
+      animation: fadeUpSpring 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
     /* HERO BANNER */
     .hero-card {
       position: relative;
@@ -540,6 +556,11 @@
   <main>
     <!-- HOME SECTION -->
     <div id="home-section">
+      <!-- NOTICE BOARD BANNER -->
+      <div id="notice-banner">
+        📢 <span id="notice-banner-text"></span>
+      </div>
+
       <div class="hero-card" id="hero-banner">
         <div class="hero-overlay"></div>
         <div class="hero-content">
@@ -679,10 +700,22 @@
     const SHEET_URL  = "https://docs.google.com/spreadsheets/d/1SBCD_s6-Aeol2XM9XkX3GCUW_aHH6nLFsn1wBiWimJ4/edit?usp=sharing";
     const ADMIN_PIN  = "1888"; // Ganti dengan PIN rahasia admin Anda
 
+    // Ambil link Sheet Terbaru secara otomatis
     let latestSheetUrl = SHEET_URL;
     fetch(SCRIPT_URL + "?page=latestSheetUrl")
       .then(res => res.json())
       .then(data => { if (data && data.url) latestSheetUrl = data.url; })
+      .catch(() => {});
+
+    // Ambil Pengumuman (Notice Board) dari server
+    fetch(SCRIPT_URL + "?page=getNotice")
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.active && data.text) {
+          document.getElementById("notice-banner-text").textContent = data.text;
+          document.getElementById("notice-banner").style.display = "block";
+        }
+      })
       .catch(() => {});
 
     // ============================================================
@@ -715,12 +748,12 @@
         { name: "Academic Calendar", sub: "School Programs", icon: "🗓️", url: SCRIPT_URL, external: false }
       ],
       dashboard: [
-        { name: "Absence Control", sub: "Monitor NO / SICK / EXCUSED", icon: "🛡️", url: SCRIPT_URL + "?page=dashboard", external: false },
+        { name: "Admin Control Center", sub: "Absence, Missing, PDF & Notice", icon: "🛡️", url: SCRIPT_URL + "?page=dashboard", external: false },
         { name: "Google Sheet Database", sub: "Open Latest Sheet", icon: "📑", url: SHEET_URL, external: true }
       ]
     };
 
-    let config = JSON.parse(localStorage.getItem("jsaf_portal_config_v6")) || JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    let config = JSON.parse(localStorage.getItem("jsaf_portal_config_v7")) || JSON.parse(JSON.stringify(DEFAULT_CONFIG));
     if (!config.quotes || !Array.isArray(config.quotes) || config.quotes.length === 0) {
       config.quotes = JSON.parse(JSON.stringify(DEFAULT_CONFIG.quotes));
     }
@@ -1027,7 +1060,7 @@
       config.logoUrl = document.getElementById("edit-logo").value;
       config.home.heroTitle = document.getElementById("edit-hero-title").value;
       config.home.heroBgUrl = document.getElementById("edit-hero-bg").value;
-      localStorage.setItem("jsaf_portal_config_v6", JSON.stringify(config));
+      localStorage.setItem("jsaf_portal_config_v7", JSON.stringify(config));
       renderPortal();
       closeModal("admin-modal");
       alert("Changes saved on this device!");
