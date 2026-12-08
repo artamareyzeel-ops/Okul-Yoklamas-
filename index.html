@@ -1,1083 +1,2258 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Jhenaidah Farukiye Smart Madrasha</title>
-  <link rel="icon" type="image/png" href="logo.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jhenaidah Farukiye</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy-950: #060b19;
-      --navy-900: #0b132b;
-      --navy-800: #16213e;
-      --navy-700: #1f305e;
-      --gold-500: #d4af37;
-      --gold-400: #e6c65c;
-      --gold-100: #fbf5df;
-      --bg-body: #f4f6fa;
-      --surface: #ffffff;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
+      --bg-cream: #f6f1e7;
+      --card: #fffdf9;
+      --emerald: #0c5246;
+      --emerald-deep: #06352d;
+      --emerald-light: #167565;
+      --gold: #c6973f;
+      --gold-light: #e8d2a2;
+      --gold-soft: #fbf5e7;
+      --text: #1c2421;
+      --muted: #626d68;
+      --border: #e3d7c1;
+      --radius-card: 20px;
+      --success-bg: #dcfce7;
+      --success-tx: #14532d;
+      --danger-bg: #fee2e2;
+      --danger-tx: #7f1d1d;
+      --warn-bg: #fef3c7;
+      --warn-tx: #78350f;
+      --info-bg: #e0f2fe;
+      --info-tx: #0c4a6e;
+      --wa: #15803d;
+      --wa-dark: #166534;
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-bn: "Hind Siliguri", sans-serif;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    body[data-theme="gece"] {
+      --bg-cream: #0c1816;
+      --card: #132320;
+      --emerald: #137363;
+      --emerald-deep: #082923;
+      --emerald-light: #1b8c79;
+      --gold: #d6a74b;
+      --gold-light: #ebd4a0;
+      --gold-soft: #1b302c;
+      --text: #f4f0e7;
+      --muted: #a3b3ae;
+      --border: #26403b;
+    }
+
+    body[data-theme="gul"] {
+      --bg-cream: #fbf3f4;
+      --card: #fffcfd;
+      --emerald: #6f1d36;
+      --emerald-deep: #460e20;
+      --emerald-light: #8f2a49;
+      --gold: #c98b4c;
+      --gold-light: #edd1b2;
+      --gold-soft: #fdf3f4;
+      --text: #26161c;
+      --muted: #785d66;
+      --border: #ecd5dc;
+    }
+
+    body[data-corner="yumusak"] { --radius-card: 28px; }
+    body[data-corner="keskin"] { --radius-card: 11px; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body);
+    }
+
     body {
-      background-color: var(--bg-body);
-      color: var(--text-main);
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(198, 151, 63, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(12, 82, 70, 0.09), transparent 40%),
+        url("data:image/svg+xml,%3Csvg width='68' height='68' viewBox='0 0 68 68' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c6973f' stroke-opacity='0.13' stroke-width='1'%3E%3Cpolygon points='34,4 42,26 64,34 42,42 34,64 26,42 4,34 26,26'/%3E%3Ccircle cx='34' cy='34' r='11'/%3E%3C/g%3E%3C/svg%3E");
+      color: var(--text);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      -webkit-font-smoothing: antialiased;
+      padding: 15px;
+      overflow-x: hidden;
     }
 
-    header {
-      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
-      color: var(--surface);
-      padding: 14px 16px;
-      border-bottom: 2px solid rgba(212, 175, 55, 0.45);
-      position: relative;
-      z-index: 20;
-    }
-    .header-inner {
-      max-width: 900px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
-    .brand img, .brand-placeholder {
-      width: 44px; height: 44px; border-radius: 12px; object-fit: cover;
-      border: 1.5px solid var(--gold-500);
-      flex-shrink: 0;
-    }
-    .brand-placeholder {
-      background: linear-gradient(135deg, var(--navy-700), var(--navy-900));
-      display: flex; align-items: center; justify-content: center; font-size: 20px;
-    }
-    .brand h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.12rem;
-      font-weight: 700;
-      line-height: 1.2;
-      color: #ffffff;
-    }
-    .brand p { font-size: 0.74rem; color: #94a3b8; margin-top: 2px; }
+    .container { max-width: 860px; margin: 0 auto; }
+    .hidden { display: none !important; }
 
-    .admin-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--gold-100);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      padding: 7px 13px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-      white-space: nowrap;
-    }
-    .admin-btn:hover { background: var(--gold-500); color: var(--navy-950); }
-
-    .nav-wrap {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 15;
-    }
-    .nav-tabs {
-      max-width: 900px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: center;
-      padding: 8px 16px;
-    }
-    .tab-btn {
-      padding: 8px 28px;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 10px;
-      background: var(--navy-900);
-      color: var(--surface);
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: 0.2s;
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      box-shadow: 0 4px 12px rgba(11, 19, 43, 0.16);
-    }
-    .tab-btn:hover { background: var(--navy-800); }
-
-    main {
-      max-width: 900px;
-      width: 100%;
-      margin: 20px auto;
-      padding: 0 16px 40px;
-      flex: 1;
-    }
-
-    #notice-banner {
-      display: none;
-      background: linear-gradient(135deg, #fffbeb, #fef3c7);
-      border: 1.5px solid var(--gold-500);
-      border-left: 5px solid var(--gold-500);
-      color: var(--navy-900);
-      padding: 12px 16px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
-      animation: fadeUpSpring 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .hero-card {
-      position: relative;
-      border-radius: 22px;
-      overflow: hidden;
-      background-color: var(--navy-950);
-      background-size: cover;
-      background-position: center;
-      color: var(--surface);
-      padding: 36px 26px;
-      box-shadow: 0 16px 36px rgba(6, 11, 25, 0.18);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      margin-bottom: 22px;
-      animation: fadeUpSpring 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 88% 18%, rgba(212, 175, 55, 0.2) 0%, transparent 45%),
-        linear-gradient(135deg, rgba(6, 11, 25, 0.9) 0%, rgba(22, 33, 62, 0.82) 100%);
-      z-index: 1;
-    }
-    .hero-content { position: relative; z-index: 2; }
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      color: var(--gold-100);
-      padding: 5px 13px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-    .live-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--gold-400);
-      box-shadow: 0 0 8px var(--gold-400);
-    }
-    .hero-content h2 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.9rem;
-      font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 22px;
-      color: #ffffff;
-    }
-    .hero-actions {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-    }
-    .btn-hero-gold {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
-      color: var(--navy-950);
-      border: none;
-      padding: 13px 14px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: 0.2s;
-      box-shadow: 0 6px 16px rgba(212, 175, 55, 0.28);
-      text-align: center;
-    }
-    .btn-hero-gold::after {
-      content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%;
-      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.55), transparent);
-      transform: skewX(-25deg);
-      animation: shimmerSweep 4s ease-in-out infinite;
-    }
-    .btn-hero-gold:hover { transform: translateY(-2px); }
-    .btn-hero-emerald {
-   position: relative;
-   overflow: hidden;
-   background: linear-gradient(135deg, #10b981, #047857);
-   color: #ffffff;
-   border: 1px solid rgba(212, 175, 55, 0.55);
-   padding: 13px 14px;
-   border-radius: 12px;
-   font-weight: 700;
-   font-size: 0.88rem;
-   cursor: pointer;
-   transition: 0.2s;
-   box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28);
-   text-align: center;
- }
- .btn-hero-emerald::after {
-   content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%;
-   background: linear-gradient(120deg, transparent, rgba(255,255,255,0.45), transparent);
-   transform: skewX(-25deg);
-   animation: shimmerSweep 4s ease-in-out infinite;
- }
- .btn-hero-emerald:hover { transform: translateY(-2px); }
-    .btn-hero-glass {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 13px 14px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: 0.2s;
-      backdrop-filter: blur(8px);
-      text-align: center;
-    }
-    .btn-hero-glass:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-2px); }
-
-    .quote-card {
-      background: var(--surface);
-      border-radius: 20px;
-      padding: 28px 24px 22px;
-      text-align: center;
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--gold-500);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
-      position: relative;
-      animation: fadeUpSpring 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
-    }
-    .quote-mark {
-      display: inline-block;
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 3rem;
-      line-height: 0.6;
-      color: var(--gold-500);
-      opacity: 0.45;
-      margin-bottom: 10px;
-      animation: pulseGlow 3.2s ease-in-out infinite;
-    }
-    .quote-text {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-size: 1.25rem;
-      font-weight: 500;
-      color: var(--navy-900);
-      line-height: 1.65;
-      max-width: 680px;
-      margin: 0 auto 14px;
-      transition: all 0.3s ease;
-    }
-    .quote-author {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      transition: all 0.3s ease;
-    }
-    .quote-fade { opacity: 0 !important; transform: translateY(8px); }
-    .quote-nav {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 16px;
-    }
-    .quote-nav-btn {
-      background: #f1f5f9;
-      color: var(--navy-900);
-      border: 1px solid var(--border);
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
-      transition: 0.2s;
-    }
-    .quote-nav-btn:hover { background: var(--navy-900); color: var(--gold-100); border-color: var(--gold-500); }
-    .quote-counter { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-    .section-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--navy-900);
-      padding-left: 12px;
-      border-left: 4px solid var(--gold-500);
-    }
-    .section-back-btn {
-      background: var(--navy-900);
-      color: var(--gold-100);
-      border: 1.5px solid var(--gold-500);
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.84rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 10px rgba(11, 19, 43, 0.12);
-    }
-    .section-back-btn:hover { background: var(--gold-500); color: var(--navy-950); }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 20px 14px;
-      text-align: center;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: 0.2s;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-      opacity: 0;
-      animation: fadeUpSpring 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(11, 19, 43, 0.1);
-      border-color: var(--gold-500);
-    }
-    .card:active { transform: scale(0.96); }
-    .card-icon {
-      width: 52px; height: 52px; border-radius: 14px;
-      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
-      color: var(--gold-100);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 22px; font-weight: 700; overflow: hidden;
-      transition: 0.25s ease;
-    }
-    .card:hover .card-icon {
-      transform: scale(1.08) rotate(-3deg);
-      box-shadow: 0 8px 18px rgba(212, 175, 55, 0.35);
-    }
-    .card-icon img { width: 100%; height: 100%; object-fit: cover; }
-    .card-title { font-weight: 700; font-size: 0.98rem; color: var(--navy-900); }
-    .card-sub { font-size: 0.76rem; color: var(--text-muted); }
-
-    #app-viewer {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: var(--surface);
-      z-index: 100;
-      flex-direction: column;
-    }
-    .viewer-bar {
-      background: var(--navy-950);
-      color: var(--surface);
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 2px solid var(--gold-500);
-    }
-    .back-btn {
-      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
-      color: var(--navy-950);
-      border: none;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
-    #viewer-title { font-weight: 600; font-size: 0.92rem; }
-    .viewer-body { position: relative; flex: 1; display: flex; width: 100%; }
-    #iframe-loader {
-      position: absolute; inset: 0; background: #f4f6fa;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 14px; z-index: 10; transition: opacity 0.35s ease;
-    }
-    .gold-spinner {
-      width: 48px; height: 48px; border-radius: 50%;
-      border: 4px solid rgba(11, 19, 43, 0.12);
-      border-top-color: var(--gold-500);
-      border-right-color: var(--navy-900);
-      animation: spinGold 0.85s linear infinite;
-    }
-    .loader-text { font-size: 0.85rem; font-weight: 700; color: var(--navy-900); letter-spacing: 0.4px; }
-    #app-iframe { width: 100%; flex: 1; border: none; }
-
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(6, 11, 25, 0.75);
-      backdrop-filter: blur(4px);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-box {
-      background: var(--surface);
-      width: 100%;
-      max-width: 560px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
-      animation: modalPop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .modal-header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
-    }
-    .modal-header h2 { font-size: 1.08rem; color: var(--navy-900); }
-    .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
-
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--navy-800); margin-bottom: 4px; }
-    .form-group input, .form-group textarea {
-      width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem;
-    }
-    .shake-box { animation: shakeError 0.35s ease; border-color: #dc2626 !important; }
-
-    .edit-item-row {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 10px;
-      display: flex; flex-direction: column; gap: 6px;
-    }
-    .edit-item-top { display: flex; gap: 6px; align-items: center; }
-    .edit-item-top input { flex: 1; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.84rem; }
-    .mini-btn {
-      padding: 6px 9px; border: none; border-radius: 6px; cursor: pointer;
-      font-size: 0.8rem; font-weight: 700; background: #e2e8f0; color: var(--navy-900);
-    }
-    .mini-btn.del { background: #fee2e2; color: #b91c1c; }
-
-    .btn-primary {
-      background: var(--navy-900); color: var(--surface); border: none;
-      padding: 11px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 8px;
-    }
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
-      color: var(--navy-950); border: none;
-      padding: 11px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 8px;
-    }
-    .hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; line-height: 1.45; }
-    footer {
-      text-align: center; padding: 16px; font-size: 0.76rem; color: var(--text-muted);
-      border-top: 1px solid var(--border); background: var(--surface);
-    }
-
-    @keyframes fadeUpSpring {
-      0% { opacity: 0; transform: translateY(22px) scale(0.95); }
-      70% { opacity: 1; transform: translateY(-3px) scale(1.01); }
+    @keyframes pageEnter {
+      0% { opacity: 0; transform: translateY(15px) scale(0.985); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    @keyframes shimmerSweep {
-      0% { left: -120%; }
-      40%, 100% { left: 150%; }
-    }
-    @keyframes floatDust {
-      0% { transform: translateY(0) scale(0.6); opacity: 0; }
-      25% { opacity: 0.85; }
-      80% { opacity: 0.4; }
-      100% { transform: translateY(-160px) translateX(18px) scale(1.1); opacity: 0; }
-    }
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); opacity: 0.45; }
-      50% { transform: scale(1.08); opacity: 0.85; }
-    }
-    @keyframes modalPop {
-      0% { opacity: 0; transform: scale(0.88) translateY(15px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    @keyframes shakeError {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-8px); }
-      40%, 80% { transform: translateX(8px); }
-    }
-    @keyframes spinGold {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    .gold-particles {
-      position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1;
-    }
-    .gold-dot {
-      position: absolute; bottom: -12px; border-radius: 50%;
-      background: radial-gradient(circle, #fff6d1 0%, #d4af37 65%, transparent 100%);
-      box-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
-      animation: floatDust linear infinite;
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(2deg); }
     }
 
-    @media (max-width: 720px) {
-      .hero-actions { grid-template-columns: repeat(2, 1fr); }
+    @keyframes sheenSweep {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      65%, 100% { transform: translateX(260%) skewX(-20deg); }
     }
-    @media (max-width: 520px) {
-      .hero-card { padding: 26px 20px; }
-      .hero-content h2 { font-size: 1.55rem; }
-      .hero-actions { grid-template-columns: 1fr; }
-      .quote-text { font-size: 1.1rem; }
+
+    @keyframes prayBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.07); }
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    @keyframes spinLoader { to { transform: rotate(360deg); } }
+
+    .page-transition { animation: pageEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-float { display: inline-block; animation: floatSlow 3.4s ease-in-out infinite; }
+    .anim-shake { animation: shakeError 0.32s ease; }
+
+    body.no-anim *, body.no-anim *::before, body.no-anim *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255, 253, 247, 0.35);
+      border-top-color: #fffdf7;
+      border-radius: 50%;
+      display: inline-block;
+      animation: spinLoader 0.7s linear infinite;
+    }
+
+    .blessing-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 53, 45, 0.66);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1200;
+    }
+
+    .blessing-card {
+      background: linear-gradient(155deg, var(--card), var(--gold-soft));
+      border: 2.5px solid var(--gold);
+      border-radius: var(--radius-card);
+      padding: 30px 24px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.32);
+      animation: pageEnter 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .blessing-person { font-size: 3.2rem; line-height: 1.15; display: inline-block; animation: prayBounce 1.1s ease-in-out infinite; margin-bottom: 6px; }
+    .blessing-flowers { font-size: 1.15rem; letter-spacing: 5px; margin-bottom: 6px; }
+    .blessing-title { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--emerald-deep); line-height: 1.15; }
+    .blessing-sub { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
+
+    .pin-screen { min-height: 88vh; display: flex; align-items: center; justify-content: center; padding: 12px; }
+
+    .pin-card {
+      background: var(--card);
+      border: 2px solid var(--gold);
+      border-radius: calc(var(--radius-card) + 18px) calc(var(--radius-card) + 18px) var(--radius-card) var(--radius-card);
+      padding: 34px 24px 28px;
+      width: 100%;
+      max-width: 385px;
+      text-align: center;
+      box-shadow: 0 18px 36px rgba(6, 53, 45, 0.14), inset 0 0 0 4px var(--gold-soft);
+      animation: pageEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .pin-card h1 { font-family: var(--font-display); font-size: 1.65rem; font-weight: 700; color: var(--emerald-deep); margin-bottom: 6px; }
+    .pin-card p { font-size: 0.86rem; color: var(--muted); margin-bottom: 18px; }
+
+    .pin-input {
+      width: 100%;
+      text-align: center;
+      font-size: 1.45rem;
+      letter-spacing: 10px;
+      padding: 11px;
+      border: 1.5px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--emerald-deep);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .istanbul-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(130deg, var(--emerald-deep) 0%, var(--emerald) 55%, var(--emerald-light) 100%);
+      color: #fffdf7;
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-card);
+      padding: 20px 20px 58px;
+      margin-bottom: 12px;
+      box-shadow: 0 12px 28px rgba(6, 53, 45, 0.22);
+    }
+
+    .istanbul-banner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(232, 210, 162, 0.16), transparent);
+      animation: sheenSweep 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .banner-top-row {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .banner-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 3px;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.82rem;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-date {
+      font-size: 0.84rem;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-top: 5px;
+    }
+
+    .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+    .mini-btn {
+      background: rgba(255, 253, 247, 0.14);
+      border: 1px solid rgba(232, 210, 162, 0.75);
+      color: #fffdf7;
+      border-radius: 11px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.18s ease;
+    }
+
+    .mini-btn:hover { background: rgba(255, 253, 247, 0.25); transform: translateY(-1px); }
+
+    .istanbul-silhouette {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 58px;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.34;
+    }
+
+    .mutiara-banner {
+      background: linear-gradient(145deg, var(--card) 0%, var(--gold-soft) 100%);
+      border: 1.5px solid var(--gold);
+      border-left: 5px solid var(--gold);
+      border-radius: var(--radius-card);
+      padding: 15px 17px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(6, 53, 45, 0.07);
+    }
+
+    .mutiara-label {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--emerald);
+      margin-bottom: 5px;
+    }
+
+    .mutiara-text {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--emerald-deep);
+      line-height: 1.35;
+    }
+
+    .section-banner {
+      background: var(--card);
+      border: 1.5px solid var(--gold-light);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 22px rgba(6, 53, 45, 0.07);
+    }
+
+    .section-banner-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .section-banner-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-banner-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-light);
+      color: var(--emerald);
+    }
+
+    .two-menus { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+
+    .main-menu-btn {
+      border: 1.5px solid var(--gold);
+      border-radius: calc(var(--radius-card) - 4px);
+      padding: 18px 14px;
+      background: linear-gradient(155deg, var(--card) 0%, var(--gold-soft) 100%);
+      color: var(--emerald-deep);
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      box-shadow: 0 5px 14px rgba(6, 53, 45, 0.05);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .main-menu-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 22px rgba(6, 53, 45, 0.14);
+      background: linear-gradient(145deg, var(--emerald-deep), var(--emerald));
+      color: #fffdf7;
+    }
+
+    .main-menu-icon { font-size: 1.7rem; }
+    .main-menu-name { font-family: var(--font-display); font-size: 1.32rem; font-weight: 700; line-height: 1.12; }
+
+    .subpage-shell {
+      background: var(--card);
+      border: 1.5px solid var(--gold-light);
+      border-radius: var(--radius-card);
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 26px rgba(6, 53, 45, 0.08);
+    }
+
+    .subpage-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .subpage-title { font-family: var(--font-display); font-size: 1.38rem; font-weight: 700; color: var(--emerald-deep); }
+
+    .back-btn {
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      color: var(--emerald-deep);
+      border-radius: 11px;
+      padding: 7px 13px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.18s ease;
+    }
+
+    .back-btn:hover { background: var(--emerald); color: #fffdf7; transform: translateX(-2px); }
+
+    .group-pick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+
+    .group-pick-btn {
+      border: 1.5px solid var(--border);
+      border-radius: calc(var(--radius-card) - 4px);
+      padding: 14px;
+      background: linear-gradient(150deg, var(--card), var(--gold-soft));
+      color: var(--emerald-deep);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .group-pick-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background: linear-gradient(145deg, var(--emerald-deep), var(--emerald));
+      color: #fffdf7;
+      box-shadow: 0 8px 18px rgba(6, 53, 45, 0.14);
+    }
+
+    .group-pick-top { display: flex; justify-content: space-between; align-items: center; font-size: 1.3rem; margin-bottom: 4px; }
+    .group-pick-count { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--card); color: var(--emerald-deep); }
+    .group-pick-title { font-family: var(--font-display); font-size: 1.22rem; font-weight: 700; }
+    .group-pick-hoca { font-size: 0.78rem; opacity: 0.88; font-weight: 600; margin-top: 2px; }
+
+    .missing-banner {
+      background: var(--warn-bg);
+      color: var(--warn-tx);
+      border: 1.5px solid #f59e0b;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .missing-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+    .missing-date-btn {
+      background: var(--card);
+      color: var(--warn-tx);
+      border: 1px solid #d97706;
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .controls-bar {
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .date-box { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 700; color: var(--emerald-deep); }
+
+    input[type="date"], input[type="number"], input[type="text"], input[type="month"], select, textarea {
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.86rem;
+      color: var(--text);
+      background: var(--card);
+      font-weight: 600;
+      outline: none;
+    }
+
+    .student-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+
+    .student-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: calc(var(--radius-card) - 4px);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(6, 53, 45, 0.04);
+    }
+
+    .student-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .student-name { font-family: var(--font-display); font-weight: 700; font-size: 1.24rem; color: var(--emerald-deep); }
+
+    .juz-tur-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-light);
+      color: var(--emerald-deep);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .status-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .prayer-group { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+
+    .st-btn {
+      padding: 8px 5px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--gold-soft);
+      color: var(--text);
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .st-btn.active-setor, .st-btn.active-pray { background: var(--success-bg); color: var(--success-tx); border-color: #4ade80; }
+    .st-btn.active-vermeyen { background: var(--danger-bg); color: var(--danger-tx); border-color: #f87171; }
+    .st-btn.active-izin { background: var(--warn-bg); color: var(--warn-tx); border-color: #fbbf24; }
+    .st-btn.active-hasta { background: var(--info-bg); color: var(--info-tx); border-color: #38bdf8; }
+
+    .talebe-edit-row { display: grid; grid-template-columns: 1fr 78px 78px; gap: 8px; }
+    .special-sched-row { display: grid; grid-template-columns: 82px 1fr 1fr; gap: 8px; }
+    .field-lbl { font-size: 0.72rem; font-weight: 700; color: var(--muted); display: block; margin-bottom: 3px; }
+
+    .action-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.15s ease, opacity 0.16s ease;
+    }
+
+    .btn:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn-primary { background: linear-gradient(135deg, var(--emerald), var(--emerald-deep)); color: #fffdf7; border: 1px solid var(--gold); }
+    .btn-wa { background: linear-gradient(135deg, var(--wa), var(--wa-dark)); color: #fff; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi-box { background: var(--gold-soft); border: 1px solid var(--gold-light); border-radius: 14px; padding: 11px; text-align: center; }
+    .kpi-val { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--emerald-deep); }
+    .kpi-lbl { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
+
+    .chart-card {
+      background: linear-gradient(155deg, var(--card), var(--gold-soft));
+      border: 1.5px solid var(--gold-light);
+      border-radius: calc(var(--radius-card) - 4px);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .chart-title { font-family: var(--font-display); font-size: 1.24rem; font-weight: 700; color: var(--emerald-deep); margin-bottom: 10px; }
+    .bar-row { margin-bottom: 11px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; }
+    .bar-track { width: 100%; height: 14px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--gold)); border-radius: 999px; transition: width 0.45s ease; }
+
+    .rank-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 7px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .bengali-box {
+      font-family: var(--font-bn), var(--font-body);
+      background: var(--card);
+      border: 1.5px dashed var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .setting-row:last-child { border-bottom: none; }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--emerald-deep);
+      border: 1px solid var(--gold);
+      color: #fffdf7;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      z-index: 999;
+      animation: pageEnter 0.22s ease-out both;
+    }
+
+    .error-msg {
+      color: var(--danger-tx);
+      background: var(--danger-bg);
+      border: 1px solid #fca5a5;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      margin-top: 10px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+      .two-menus, .group-pick-grid, .action-bar, .kpi-grid, .special-sched-row { grid-template-columns: 1fr; }
+      .status-group { grid-template-columns: repeat(2, 1fr); }
+      .prayer-group { grid-template-columns: repeat(3, 1fr); }
+      .talebe-edit-row { grid-template-columns: 1fr 1fr; }
+      .talebe-edit-row > div:first-child { grid-column: 1 / -1; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="header-inner">
-      <div class="brand" onclick="switchTab('home')">
-        <div id="logo-container" class="brand-placeholder">🎓</div>
+  <!-- ALLAH RAZI OLSUN OVERLAY -->
+  <div id="blessingOverlay" class="blessing-overlay hidden" aria-hidden="true">
+    <div class="blessing-card">
+      <div class="blessing-flowers">🪷 🌹 🌷 🌺</div>
+      <div class="blessing-person">🤲🏻</div>
+      <div class="blessing-title">Allah razı olsun</div>
+      <div class="blessing-sub">Kayıt başarıyla tamamlandı</div>
+    </div>
+  </div>
+
+  <!-- PIN LOGIN -->
+  <div id="pinScreen" class="pin-screen">
+    <div id="pinCard" class="pin-card">
+      <div class="anim-float" style="font-size:1.5rem; margin-bottom:6px; color:var(--gold);">۞ ☪ ۞</div>
+      <h1>Jhenaidah Farukiye</h1>
+      <p>Devam etmek için PIN kodunu girin</p>
+      <input type="password" id="pinInput" class="pin-input" maxlength="8" inputmode="numeric" placeholder="••••••" autocomplete="off" />
+      <button id="pinSubmitBtn" class="btn btn-primary" style="width:100%;" type="button">Giriş Yap</button>
+      <div id="pinError" class="error-msg hidden"></div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="appScreen" class="container hidden">
+    <header class="istanbul-banner">
+      <div class="banner-top-row">
         <div>
-          <h1 id="site-title">Jhenaidah Farukiye Smart Madrasha</h1>
-          <p id="site-subtitle">Academic Management & Attendance Portal</p>
+          <div class="banner-kicker">۞ İstanbul Medrese & Hafızlık Portalı ۞</div>
+          <div class="brand-title">Jhenaidah Farukiye</div>
+          <div id="turkishDateDisplay" class="brand-date">...</div>
+        </div>
+        <div class="top-actions">
+          <button id="openSettingsBtn" class="mini-btn" type="button">⚙️ Ayarlar</button>
+          <button id="openYoneticiBtn" class="mini-btn" type="button">🛡️ Yönetici</button>
+          <button id="logoutBtn" class="mini-btn" type="button">Çıkış</button>
         </div>
       </div>
-      <button class="admin-btn" onclick="openPinModal('settings')">⚙️ Admin</button>
-    </div>
-  </header>
 
-  <div class="nav-wrap">
-    <div class="nav-tabs">
-      <button class="tab-btn" onclick="switchTab('home')">🏠 Home</button>
-    </div>
-  </div>
+      <svg class="istanbul-silhouette" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#fffdf7" d="
+          M0,120 L0,92 L12,92 L14,22 L16,12 L18,22 L20,92 L55,92
+          Q75,52 110,52 Q145,52 165,92
+          Q195,38 245,38 Q295,38 325,92
+          Q350,62 378,62 Q406,62 428,92
+          L475,92 L477,16 L479,6 L481,16 L483,92
+          L540,92 Q575,30 625,30 Q675,30 710,92
+          Q738,54 768,54 Q798,54 824,92
+          L885,92 L887,20 L889,10 L891,20 L893,92
+          Q930,48 975,48 Q1020,48 1055,92
+          L1140,92 L1142,24 L1144,14 L1146,24 L1148,92
+          L1200,92 L1200,120 Z" />
+      </svg>
+    </header>
 
-  <main>
-    <div id="home-section">
-      <div id="notice-banner">
-        📢 <span id="notice-banner-text"></span>
+    <!-- PAGE 1: ANA SAYFA -->
+    <section id="pageHome" class="page-transition" aria-label="Ana Sayfa">
+      <div class="mutiara-banner">
+        <div class="mutiara-label">✨ Günün Sözü</div>
+        <div id="mutiaraDisplay" class="mutiara-text">"Kur'an kalbin nurudur; her gün bir yaprak bile olsa onunla diril."</div>
       </div>
 
-      <div class="hero-card" id="hero-banner">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-          <div class="hero-pill">
-            <span class="live-dot"></span>
-            <span id="live-clock">Loading date...</span>
+      <div class="section-banner">
+        <div class="section-banner-head">
+          <span class="section-banner-title">📖 Tahfidz</span>
+          <span class="section-banner-tag">Hafızlık Bölümü</span>
+        </div>
+        <div class="two-menus">
+          <button id="menuGunlukBtn" class="main-menu-btn" type="button">
+            <span class="main-menu-icon anim-float">📖</span>
+            <span class="main-menu-name">Günlük Ders Verme</span>
+          </button>
+
+          <button id="menuTalebeBtn" class="main-menu-btn" type="button">
+            <span class="main-menu-icon anim-float" style="animation-delay:0.35s;">👥</span>
+            <span class="main-menu-name">Talebe Verileri</span>
+          </button>
+
+          <button id="menuRaporBtn" class="main-menu-btn" type="button">
+            <span class="main-menu-icon anim-float" style="animation-delay:0.7s;">📊</span>
+            <span class="main-menu-name">Aylık Veli Raporu</span>
+          </button>
+
+          <button id="menuDashboardBtn" class="main-menu-btn" type="button">
+            <span class="main-menu-icon anim-float" style="animation-delay:1.05s;">🏆</span>
+            <span class="main-menu-name">Grup Grafik & Sıralama</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-banner">
+        <div class="section-banner-head">
+          <span class="section-banner-title">🌱 Hazırlık</span>
+          <span class="section-banner-tag">Pra-Tahfidz</span>
+        </div>
+        <div class="two-menus" style="grid-template-columns:1fr;">
+          <button id="menuHazirlikBtn" class="main-menu-btn" type="button">
+            <span class="main-menu-icon anim-float">🌿</span>
+            <span class="main-menu-name">Hazırlık Ders & Yoklama</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-banner">
+        <div class="section-banner-head">
+          <span class="section-banner-title">🕌 Daimi</span>
+          <span class="section-banner-tag">Hadis & Sürekli</span>
+        </div>
+        <div class="two-menus" style="grid-template-columns:1fr;">
+          <button id="menuHadisBtn" class="main-menu-btn" type="button">
+            <span class="main-menu-icon anim-float">📜</span>
+            <span class="main-menu-name">Haftalık Hadis Ezber Takibi</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-banner">
+        <div class="section-banner-head">
+          <span class="section-banner-title">🕰️ 5 Vakit Namaz</span>
+          <span class="section-banner-tag">Günlük Yoklama</span>
+        </div>
+        <div class="two-menus" style="grid-template-columns:1fr;">
+          <button id="menuNamazBtn" class="main-menu-btn" type="button">
+            <span class="main-menu-icon anim-float">🤲🏻</span>
+            <span class="main-menu-name">5 Vakit Namaz Yoklaması</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2A: GUNLUK DERS VERME - GRUP SECIMI -->
+    <section id="pageGunlukGroups" class="subpage-shell hidden">
+      <div class="subpage-head">
+        <span class="subpage-title">📖 Günlük Ders Verme • Grup Seçin</span>
+        <button id="backFromGunlukGroupsBtn" class="back-btn" type="button">← Ana Sayfa</button>
+      </div>
+      <div id="gunlukGroupsGrid" class="group-pick-grid"></div>
+    </section>
+
+    <!-- PAGE 2B: GUNLUK DERS VERME - SECILI GRUP -->
+    <section id="pageGunlukDetail" class="subpage-shell hidden">
+      <div class="subpage-head">
+        <span id="gunlukDetailTitle" class="subpage-title">📖 Grup Ders Girişi</span>
+        <button id="backFromGunlukDetailBtn" class="back-btn" type="button">← Gruplar</button>
+      </div>
+
+      <div id="missingDatesBox" class="missing-banner hidden"></div>
+
+      <div class="controls-bar">
+        <div class="date-box">
+          <label for="datePicker">📅 Tarih:</label>
+          <input type="date" id="datePicker" />
+        </div>
+        <div id="gunlukHocaBadge" class="juz-tur-pill">Hoca: -</div>
+      </div>
+
+      <div id="gunlukStudentList" class="student-list"></div>
+
+      <div class="action-bar">
+        <button id="saveGunlukBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
+        <button id="waGunlukBtn" class="btn btn-wa" type="button">📲 WhatsApp'a Gönder</button>
+      </div>
+
+      <div class="student-card">
+        <div id="waPreviewTitle" class="chart-title" style="margin-bottom:4px;">📜 WhatsApp Mesaj Önizlemesi</div>
+        <pre id="waPreview" style="white-space:pre-wrap; font-size:0.86rem; line-height:1.5;"></pre>
+      </div>
+    </section>
+
+    <!-- PAGE 3A: TALEBE VERILERI - GRUP SECIMI -->
+    <section id="pageTalebeGroups" class="subpage-shell hidden">
+      <div class="subpage-head">
+        <span class="subpage-title">👥 Talebe Verileri • Grup Seçin</span>
+        <button id="backFromTalebeGroupsBtn" class="back-btn" type="button">← Ana Sayfa</button>
+      </div>
+      <div id="talebeGroupsGrid" class="group-pick-grid"></div>
+    </section>
+
+    <!-- PAGE 3B: TALEBE VERILERI - SECILI GRUP -->
+    <section id="pageTalebeDetail" class="subpage-shell hidden">
+      <div class="subpage-head">
+        <span id="talebeDetailTitle" class="subpage-title">👥 Grup Talebeleri</span>
+        <button id="backFromTalebeDetailBtn" class="back-btn" type="button">← Gruplar</button>
+      </div>
+
+      <div class="student-card" style="margin-bottom:12px;">
+        <span class="field-lbl">Grup Hocası</span>
+        <input type="text" id="talebeHocaInput" placeholder="Hoca adı" />
+      </div>
+
+      <div class="controls-bar">
+        <span id="talebeGroupLabel" class="date-box">Talebe Listesi</span>
+        <button id="addTalebeBtn" class="st-btn" type="button">+ Talebe Ekle</button>
+      </div>
+
+      <div id="talebeList" class="student-list"></div>
+
+      <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
+        <button id="saveTalebeBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
+      </div>
+    </section>
+
+    <!-- PAGE 4A: AYLIK VELI RAPORU - AY & GRUP -->
+    <section id="pageRaporGroups" class="subpage-shell hidden">
+      <div class="subpage-head">
+        <span class="subpage-title">📊 Aylık Veli Raporu • Ay ve Grup</span>
+        <button id="backFromRaporGroupsBtn" class="back-btn" type="button">← Ana Sayfa</button>
+      </div>
+
+      <div class="controls-bar">
+        <div class="date-box">
+          <label for="raporMonthInput">🗓️ Ay:</label>
+          <input type="month" id="raporMonthInput" />
+        </div>
+        <span class="juz-tur-pill">Pazar Günleri Boş</span>
+      </div>
+
+      <div id="raporGroupsGrid" class="group-pick-grid"></div>
+    </section>
+
+    <!-- PAGE 4B: AYLIK VELI RAPORU - SANTRI SECIMI -->
+    <section id="pageRaporStudents" class="subpage-shell hidden">
+      <div class="subpage-head">
+        <span id="raporStudentsTitle" class="subpage-title">📊 Talebe Seçin</span>
+        <button id="backFromRaporStudentsBtn" class="back-btn" type="button">← Gruplar</button>
+      </div>
+      <div id="raporStudentList" class="student-list"></div>
+    </section>
+
+    <!-- PAGE 4C: AYLIK VELI RAPORU - BENGALI MESAJ -->
+    <section id="pageRaporDetail" class="subpage-shell hidden">
+      <div class="subpage-head">
+        <span id="raporDetailTitle" class="subpage-title">📊 Veli Raporu</span>
+        <button id="backFromRaporDetailBtn" class="back-btn" type="button">← Talebeler</button>
+      </div>
+
+      <div id="bengaliReportPreview" class="bengali-box" style="margin-bottom:14px;"></div>
+
+      <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
+        <button id="waBengaliBtn" class="btn btn-wa" type="button">📲 WhatsApp'a Gönder</button>
+      </div>
+    </section>
+
+    <!-- PAGE 5: GRUP GRAFIK & SIRALAMA -->
+    <section id="pageDashboard" class="subpage-shell hidden">
+      <div class="subpage-head">
+        <span class="subpage-title">🏆 Grup Grafik & Sıralama</span>
+        <button id="backFromDashboardBtn" class="back-btn" type="button">← Ana Sayfa</button>
+      </div>
+
+      <div class="controls-bar">
+        <div class="date-box">
+          <label for="dashMonthInput">🗓️ Ay:</label>
+          <input type="month" id="dashMonthInput" />
+        </div>
+        <select id="dashGroupFilter">
+          <option value="ALL">Tüm Gruplar</option>
+        </select>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div id="kpiSetorVal" class="kpi-val">0</div>
+          <div class="kpi-lbl">Toplam Setor</div>
+        </div>
+        <div class="kpi-box">
+          <div id="kpiVermeyenVal" class="kpi-val">0</div>
+          <div class="kpi-lbl">Toplam Vermeyen</div>
+        </div>
+        <div class="kpi-box">
+          <div id="kpiRateVal" class="kpi-val">0%</div>
+          <div class="kpi-lbl">Setor Oranı</div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title">📈 Grup Gelişim Grafiği (Setor Oranı & Geçmiş Aylar)</div>
+        <div id="groupChartBars"></div>
+      </div>
+
+      <div class="chart-card" style="margin-bottom:0;">
+        <div class="chart-title">🥇 En İstiqomah & Full Talebe Sıralaması</div>
+        <div id="rankListBox"></div>
+      </div>
+    </section>
+
+    <!-- PAGE HAZIRLIK -->
+    <section id="pageHazirlik" class="subpage-shell hidden">
+      <div class="subpage-head">
+        <span class="subpage-title">🌱 Hazırlık (Pra-Tahfidz)</span>
+        <button id="backFromHazirlikBtn" class="back-btn" type="button">← Ana Sayfa</button>
+      </div>
+      <div class="student-card">
+        <div class="student-name">Pra-Tahfidz Modülü</div>
+        <p style="font-size:0.86rem; color:var(--muted);">
+          Hazırlık sınıfı ders ve yoklama sayfası hazır. İhtiyacınıza göre grup veya kriter khusus hazırlık di sini dapat ditambahkan.
+        </p>
+      </div>
+    </section>
+
+    <!-- PAGE DAIMI - HAFTALIK HADIS EZBER TAKIBI -->
+    <section id="pageHadis" class="subpage-shell hidden">
+      <div class="subpage-head">
+        <span class="subpage-title">📜 Daimi • Haftalık Hadis Ezber Takibi</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button id="reloadHadisFrameBtn" class="back-btn" type="button">🔄 Yenile</button>
+          <a id="openHadisTabLink" href="#" target="_blank" rel="noopener noreferrer" class="back-btn" style="text-decoration:none; display:inline-flex; align-items:center;">↗ Yeni Sekme</a>
+          <button id="backFromHadisBtn" class="back-btn" type="button">← Ana Sayfa</button>
+        </div>
+      </div>
+
+      <div id="hadisUrlWarning" class="missing-banner hidden">
+        ⚠️ <strong>HADIS_SCRIPT_URL</strong> belum diisi. Silakan masukkan URL Web App absensi hadis Anda pada variabel <code>HADIS_SCRIPT_URL</code> di dalam kode.
+      </div>
+
+      <div style="border:1.5px solid var(--gold); border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 8px 20px rgba(6,53,45,0.08);">
+        <iframe
+          id="hadisIframe"
+          title="Haftalık Hadis Ezber Takibi"
+          src="about:blank"
+          style="width:100%; height:760px; border:0; display:block;"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- PAGE 5 VAKIT NAMAZ -->
+    <section id="pageNamaz" class="subpage-shell hidden">
+      <div class="subpage-head">
+        <span class="subpage-title">🕰️ 5 Vakit Namaz Yoklaması</span>
+        <button id="backFromNamazBtn" class="back-btn" type="button">← Ana Sayfa</button>
+      </div>
+
+      <div class="controls-bar">
+        <div class="date-box">
+          <label for="namazDateInput">📅 Tarih:</label>
+          <input type="date" id="namazDateInput" />
+        </div>
+        <span class="juz-tur-pill">Sabah • Öğle • İkindi • Akşam • Yatsı</span>
+      </div>
+
+      <div id="namazStudentList" class="student-list"></div>
+
+      <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
+        <button id="saveNamazBtn" class="btn btn-primary" type="button">💾 Namaz Yoklamasını Kaydet</button>
+      </div>
+    </section>
+
+    <!-- PAGE YONETICI GIRIS (PIN 9999) -->
+    <section id="pageYoneticiAuth" class="subpage-shell hidden">
+      <div class="subpage-head">
+        <span class="subpage-title">🛡️ Yönetici Girişi</span>
+        <button id="backFromYoneticiAuthBtn" class="back-btn" type="button">← Ana Sayfa</button>
+      </div>
+
+      <span class="field-lbl">Yönetici PIN Kodu</span>
+      <div style="display:flex; gap:8px;">
+        <input type="password" id="yoneticiPinInput" maxlength="6" inputmode="numeric" placeholder="••••" style="flex:1; text-align:center; letter-spacing:6px;" />
+        <button id="yoneticiUnlockBtn" class="btn btn-primary" type="button">Giriş</button>
+      </div>
+    </section>
+
+    <!-- PAGE YONETICI PANELI -->
+    <section id="pageYoneticiPanel" class="subpage-shell hidden">
+      <div class="subpage-head">
+        <span class="subpage-title">🛡️ Yönetici Paneli</span>
+        <button id="backFromYoneticiPanelBtn" class="back-btn" type="button">← Ana Sayfa</button>
+      </div>
+
+      <div class="student-card" style="margin-bottom:12px;">
+        <span class="field-lbl">✨ Günün Sözü (Ana Sayfa)</span>
+        <textarea id="mutiaraEditInput" rows="2" placeholder="Günün sözünü yazın..."></textarea>
+      </div>
+
+      <div class="student-card" style="margin-bottom:12px;">
+        <span class="field-lbl">➕ Yeni Grup Ekle</span>
+        <div class="talebe-edit-row" style="grid-template-columns: 1fr 1fr 84px;">
+          <div>
+            <span class="field-lbl">Grup Adı</span>
+            <input type="text" id="newGroupTitleInput" style="width:100%;" placeholder="Örn: Grup 5" />
           </div>
-          <h2 id="hero-title">Welcome to Jhenaidah Farukiye</h2>
-          <div class="hero-actions">
-         <button class="btn-hero-gold" onclick="switchTab('attendance')">📋 Take Attendance</button>
-         <button class="btn-hero-glass" onclick="switchTab('programs')">📚 Explore Programs</button>
-         <button class="btn-hero-glass" onclick="openViewer('Homework Monitor', SCRIPT_URL + '?page=homework')">📝 Homework</button>
-         <button class="btn-hero-emerald" onclick="openViewer('Daily Attendance', SCRIPT_URL + '?page=daily')">🌙 Daily Attendance</button>
-         <button class="btn-hero-glass" onclick="openPinModal('dashboard')">🔒 Admin Dashboard</button>
-       </div>
+          <div>
+            <span class="field-lbl">Hoca Adı</span>
+            <input type="text" id="newGroupLeaderInput" style="width:100%;" placeholder="Hoca adı" />
+          </div>
+          <div>
+            <span class="field-lbl">Çiçek</span>
+            <select id="newGroupFlowerSelect" style="width:100%;">
+              <option value="🌸">🌸</option>
+              <option value="🌼">🌼</option>
+              <option value="🌻">🌻</option>
+              <option value="💐">💐</option>
+              <option value="🪷">🪷</option>
+              <option value="🌹">🌹</option>
+              <option value="🌷">🌷</option>
+              <option value="🌺">🌺</option>
+            </select>
+          </div>
         </div>
+        <button id="addGroupActionBtn" class="st-btn" style="margin-top:6px;" type="button">+ Grubu Listeye Ekle</button>
       </div>
 
-      <div class="quote-card">
-        <div class="quote-mark">&ldquo;</div>
-        <p class="quote-text" id="quote-text"></p>
-        <div class="quote-author" id="quote-author"></div>
-        <div class="quote-nav" id="quote-nav">
-          <button class="quote-nav-btn" onclick="changeQuote(-1)">&lsaquo;</button>
-          <span class="quote-counter" id="quote-counter">1 / 1</span>
-          <button class="quote-nav-btn" onclick="changeQuote(1)">&rsaquo;</button>
+      <div class="student-card" style="margin-bottom:12px;">
+        <span class="field-lbl">🏖️ Tatil Planı (Tatil Günlerinde Ders Yok)</span>
+        <div class="special-sched-row">
+          <div>
+            <span class="field-lbl">Başlangıç</span>
+            <input type="date" id="holidayStartInput" style="width:100%;" />
+          </div>
+          <div>
+            <span class="field-lbl">Bitiş</span>
+            <input type="date" id="holidayEndInput" style="width:100%;" />
+          </div>
+          <div>
+            <span class="field-lbl">Not</span>
+            <input type="text" id="holidayNoteInput" style="width:100%;" placeholder="Tatil" />
+          </div>
         </div>
+        <button id="addHolidayBtn" class="st-btn" style="margin-top:6px;" type="button">+ Tatil Planı Ekle</button>
+        <div id="holidayListBox" style="margin-top:8px;"></div>
       </div>
-    </div>
 
-    <div id="list-section" style="display: none;">
-      <div class="section-header">
-        <div class="section-title" id="current-section-title">Attendance</div>
-        <button class="section-back-btn" onclick="switchTab('home')">← Back</button>
+      <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
+        <button id="saveYoneticiBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
       </div>
-      <div class="card-grid" id="card-container"></div>
-    </div>
-  </main>
+    </section>
 
-  <footer>&copy; 2026 Jhenaidah Farukiye Smart Madrasha &bull; All Rights Reserved</footer>
-
-  <div id="app-viewer">
-    <div class="viewer-bar">
-      <button class="back-btn" onclick="closeViewer()">← Back</button>
-      <span id="viewer-title">Loading...</span>
-      <div style="width: 60px;"></div>
-    </div>
-    <div class="viewer-body">
-      <div id="iframe-loader">
-        <div class="gold-spinner"></div>
-        <div class="loader-text">Opening Portal Module...</div>
+    <!-- PAGE AYARLAR -->
+    <section id="pageSettings" class="subpage-shell hidden">
+      <div class="subpage-head">
+        <span class="subpage-title">⚙️ Ayarlar</span>
+        <button id="backFromSettingsBtn" class="back-btn" type="button">← Ana Sayfa</button>
       </div>
-      <iframe id="app-iframe" allow="clipboard-write" onload="hideLoader()"></iframe>
-    </div>
+
+      <div class="setting-row">
+        <span>Renk Teması</span>
+        <select id="setThemeSelect">
+          <option value="klasik">Zümrüt & Altın</option>
+          <option value="gece">Gece İstanbul</option>
+          <option value="gul">Gül Bahçesi</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <span>Kart Köşe Stili</span>
+        <select id="setCornerSelect">
+          <option value="standart">Standart</option>
+          <option value="yumusak">Yumuşak</option>
+          <option value="keskin">Keskin</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <span>Mobil Animasyon</span>
+        <select id="setAnimSelect">
+          <option value="acik">Açık</option>
+          <option value="kapali">Kapalı (Hızlı)</option>
+        </select>
+      </div>
+    </section>
   </div>
 
-  <div class="modal-overlay" id="pin-modal">
-    <div class="modal-box" style="max-width: 350px; text-align: center;">
-      <div class="modal-header">
-        <h2>🔒 Administrator Access</h2>
-        <button class="close-btn" onclick="closeModal('pin-modal')">&times;</button>
-      </div>
-      <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px;">Enter Admin PIN to continue:</p>
-      <div class="form-group">
-        <input type="password" id="pin-input" placeholder="Enter PIN" style="text-align: center; font-size: 1.2rem; letter-spacing: 4px;">
-      </div>
-      <button class="btn-primary" onclick="verifyPin()">Unlock</button>
-    </div>
-  </div>
-
-  <div class="modal-overlay" id="admin-modal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2>⚙️ Admin Portal Settings</h2>
-        <button class="close-btn" onclick="closeModal('admin-modal')">&times;</button>
-      </div>
-
-      <div class="form-group">
-        <label>Portal Title</label>
-        <input type="text" id="edit-title">
-      </div>
-      <div class="form-group">
-        <label>Logo Image URL (e.g., logo.png)</label>
-        <input type="text" id="edit-logo" placeholder="logo.png">
-      </div>
-      <div class="form-group">
-        <label>Banner Welcome Title</label>
-        <input type="text" id="edit-hero-title">
-      </div>
-      <div class="form-group">
-        <label>Banner Background Image (e.g., banner.jpg)</label>
-        <input type="text" id="edit-hero-bg" placeholder="banner.jpg">
-      </div>
-
-      <hr style="margin: 14px 0; border: none; border-top: 1px solid #e2e8f0;">
-      <label style="font-size: 0.84rem; font-weight: 700; color: var(--navy-900); display:block; margin-bottom:8px;">
-        Inspirational Quotes / Kata-Kata Mutiara (▲ / ▼)
-      </label>
-      <div id="edit-quotes-list"></div>
-      <button class="mini-btn" onclick="addQuote()" style="margin-bottom: 14px;">+ Add Quote</button>
-
-      <hr style="margin: 14px 0; border: none; border-top: 1px solid #e2e8f0;">
-      <label style="font-size: 0.84rem; font-weight: 700; color: var(--navy-900); display:block; margin-bottom:8px;">
-        Attendance Items (▲ / ▼)
-      </label>
-      <div id="edit-attendance-list"></div>
-      <button class="mini-btn" onclick="addItem('attendance')" style="margin-bottom: 14px;">+ Add Attendance</button>
-
-      <hr style="margin: 14px 0; border: none; border-top: 1px solid #e2e8f0;">
-      <label style="font-size: 0.84rem; font-weight: 700; color: var(--navy-900); display:block; margin-bottom:8px;">
-        Programs Items (▲ / ▼)
-      </label>
-      <div id="edit-programs-list"></div>
-      <button class="mini-btn" onclick="addItem('programs')" style="margin-bottom: 14px;">+ Add Program</button>
-
-      <hr style="margin: 14px 0; border: none; border-top: 1px solid #e2e8f0;">
-      <label style="font-size: 0.84rem; font-weight: 700; color: var(--navy-900); display:block; margin-bottom:8px;">
-        Admin Dashboard Links (▲ / ▼)
-      </label>
-      <div id="edit-dashboard-list"></div>
-      <button class="mini-btn" onclick="addItem('dashboard')" style="margin-bottom: 14px;">+ Add Dashboard Link</button>
-
-      <button class="btn-primary" onclick="saveAdminChanges()">Save Changes (Preview on This Device)</button>
-      <button class="btn-gold" onclick="copyConfigForGithub()">📋 Copy Config for GitHub (Permanent for All Users)</button>
-      <p class="hint">Tip: Click "Copy Config for GitHub" and replace the <b>DEFAULT_CONFIG</b> block inside your GitHub <code>index.html</code> so all users see the update.</p>
-    </div>
-  </div>
+  <div id="toast" class="toast hidden"></div>
 
   <script>
-    // ============================================================
-    // 1. GANTI LINK EXEC, LINK GOOGLE SHEET, & PIN ADMIN DI SINI
-    // ============================================================
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyD6IHl7kbXa4zoeh95Vwm0JOZ1TILhi9ItOw57oTFbp7weZFqhdXJSeSPyHOSajcEDWw/exec";
-    const SHEET_URL  = "https://docs.google.com/spreadsheets/d/1SBCD_s6-Aeol2XM9XkX3GCUW_aHH6nLFsn1wBiWimJ4/edit?usp=sharing";
-    const ADMIN_PIN  = "1888"; // Ganti dengan PIN rahasia admin Anda
+    // 1) URL WEB APP UTAMA (TAHFIDZ) - WAJIB DIGANTI DENGAN URL /exec ANDA
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxuDVKRLWDI82ciCjISZgGMYLUUljMk27t5wNIp0k_cPsZE4cd4dopNv5k7z6o-lsg/exec";
+    // 2) URL WEB APP HAFTALIK HADIS EZBER TAKIBI - WAJIB DIGANTI DENGAN URL /exec HADIS ANDA
+    const HADIS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzpkA4-ttXX_oVacZzaTNewWuYdjFpcV0IlZnDrjT1C2T_wJawKdOwWzMTEPO4dsBG_/exec?kurs=Jhenaidah%20Farukiye";
 
-    let latestSheetUrl = SHEET_URL;
-    fetch(SCRIPT_URL + "?page=latestSheetUrl")
-      .then(res => res.json())
-      .then(data => { if (data && data.url) latestSheetUrl = data.url; })
-      .catch(() => {});
+    const YONETICI_PIN = "9999";
 
-    fetch(SCRIPT_URL + "?page=getNotice")
-      .then(res => res.json())
-      .then(data => {
-        if (data && data.active && data.text) {
-          document.getElementById("notice-banner-text").textContent = data.text;
-          document.getElementById("notice-banner").style.display = "block";
-        }
-      })
-      .catch(() => {});
+    const STORAGE_KEYS = {
+      mutiara: "farukiye_mutiara_v1",
+      design: "farukiye_design_v1",
+      namaz: "farukiye_namaz_v1"
+    };
 
-    const DEFAULT_CONFIG = {
-      title: "Jhenaidah Farukiye Smart Madrasha",
-      subtitle: "Academic Management & Attendance Portal",
-      logoUrl: "",
-      home: {
-        heroTitle: "Welcome to Jhenaidah Farukiye",
-        heroBgUrl: "banner.jpg"
-      },
-      quotes: [
-        {
-          text: "Seeking knowledge is an obligation upon every Muslim. Let discipline and sincerity guide every step we take today.",
-          author: "— Jhenaidah Farukiye Smart Madrasha"
-        }
-      ],
-      attendance: [
-        { name: "CLASS 6",  sub: "Daily Attendance", icon: "6",  url: SCRIPT_URL + "?kelas=CLASS 6",  external: false },
-        { name: "CLASS 7",  sub: "Daily Attendance", icon: "7",  url: SCRIPT_URL + "?kelas=CLASS 7",  external: false },
-        { name: "CLASS 8",  sub: "Daily Attendance", icon: "8",  url: SCRIPT_URL + "?kelas=CLASS 8",  external: false },
-        { name: "CLASS 9",  sub: "Daily Attendance", icon: "9",  url: SCRIPT_URL + "?kelas=CLASS 9",  external: false },
-        { name: "CLASS 10", sub: "Daily Attendance", icon: "10", url: SCRIPT_URL + "?kelas=CLASS 10", external: false },
-        { name: "CLASS 11", sub: "Daily Attendance", icon: "11", url: SCRIPT_URL + "?kelas=CLASS 11", external: false }
-      ],
-      programs: [
-        { name: "Class Schedule", sub: "Weekly Timetable", icon: "📅", url: SCRIPT_URL, external: false },
-        { name: "Academic Calendar", sub: "School Programs", icon: "🗓️", url: SCRIPT_URL, external: false }
-      ],
-      dashboard: [
-        { name: "Admin Control Center", sub: "Absence, Missing, PDF & Notice", icon: "🛡️", url: SCRIPT_URL + "?page=dashboard", external: false },
-        { name: "Google Sheet Database", sub: "Open Latest Sheet", icon: "📑", url: SHEET_URL, external: true }
+    const EMOJI = {
+      teacher: String.fromCodePoint(0x1F468, 0x1F3FB, 0x200D, 0x1F4BC),
+      setor: String.fromCodePoint(0x2705),
+      vermeyen: String.fromCodePoint(0x274C),
+      izin: String.fromCodePoint(0x1F4CC),
+      hasta: String.fromCodePoint(0x1F912),
+      flowers: [
+        String.fromCodePoint(0x1FAB7),
+        String.fromCodePoint(0x1F339),
+        String.fromCodePoint(0x1F337),
+        String.fromCodePoint(0x1F33A),
+        String.fromCodePoint(0x1F338),
+        String.fromCodePoint(0x1F33C),
+        String.fromCodePoint(0x1F33B),
+        String.fromCodePoint(0x1F490)
       ]
     };
 
-    let config = JSON.parse(localStorage.getItem("jsaf_portal_config_v8")) || JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-    if (!config.quotes || !Array.isArray(config.quotes) || config.quotes.length === 0) {
-      config.quotes = JSON.parse(JSON.stringify(DEFAULT_CONFIG.quotes));
-    }
+    const DEFAULT_GROUPS = [
+      { id: "Grup 1", title: "Grup 1", leader: "Agus arya", flower: EMOJI.flowers[0] },
+      { id: "Grup 2", title: "Grup 2", leader: "Hoca 2", flower: EMOJI.flowers[1] },
+      { id: "Grup 3", title: "Grup 3", leader: "Hoca 3", flower: EMOJI.flowers[2] },
+      { id: "Grup 4", title: "Grup 4", leader: "Hoca 4", flower: EMOJI.flowers[3] }
+    ];
 
-    let currentTab = "home";
-    let pendingPinAction = null;
-    let currentQuoteIdx = 0;
-    let quoteTimer = null;
+    const DAYS_TR = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+    const MONTHS_TR = [
+      "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+      "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
+    ];
+    const MONTHS_BN = [
+      "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+      "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+    ];
 
-    function updateClock() {
+    const STATUS_OPTIONS = [
+      { key: "Setor", label: `${EMOJI.setor} Setor`, icon: EMOJI.setor, cls: "active-setor" },
+      { key: "Tidak Setor", label: `${EMOJI.vermeyen} Vermeyen`, icon: EMOJI.vermeyen, cls: "active-vermeyen" },
+      { key: "Izin", label: `${EMOJI.izin} İzinli`, icon: EMOJI.izin, cls: "active-izin" },
+      { key: "Sakit", label: `${EMOJI.hasta} Hasta`, icon: EMOJI.hasta, cls: "active-hasta" }
+    ];
+
+    const VAKIT_LIST = ["Sabah", "Öğle", "İkindi", "Akşam", "Yatsı"];
+
+    let currentPin = "";
+    let currentDate = getTodayISO();
+    let groups = JSON.parse(JSON.stringify(DEFAULT_GROUPS));
+    let students = [];
+    let holidays = [];
+    let allLogs = [];
+    let monthlyHistory = [];
+    let dailyEntries = {};
+    let namazEntries = {};
+    let selectedGunlukGroupId = "";
+    let selectedTalebeGroupId = "";
+    let selectedRaporMonth = getTodayISO().slice(0, 7);
+    let selectedRaporGroupId = "";
+    let selectedRaporStudentId = "";
+    let yoneticiUnlocked = false;
+
+    const blessingOverlay = document.getElementById("blessingOverlay");
+    const pinScreen = document.getElementById("pinScreen");
+    const pinCard = document.getElementById("pinCard");
+    const appScreen = document.getElementById("appScreen");
+    const pinInput = document.getElementById("pinInput");
+    const pinSubmitBtn = document.getElementById("pinSubmitBtn");
+    const pinError = document.getElementById("pinError");
+
+    const turkishDateDisplay = document.getElementById("turkishDateDisplay");
+    const mutiaraDisplay = document.getElementById("mutiaraDisplay");
+    const mutiaraEditInput = document.getElementById("mutiaraEditInput");
+
+    const pageHome = document.getElementById("pageHome");
+    const pageGunlukGroups = document.getElementById("pageGunlukGroups");
+    const pageGunlukDetail = document.getElementById("pageGunlukDetail");
+    const pageTalebeGroups = document.getElementById("pageTalebeGroups");
+    const pageTalebeDetail = document.getElementById("pageTalebeDetail");
+    const pageRaporGroups = document.getElementById("pageRaporGroups");
+    const pageRaporStudents = document.getElementById("pageRaporStudents");
+    const pageRaporDetail = document.getElementById("pageRaporDetail");
+    const pageDashboard = document.getElementById("pageDashboard");
+    const pageHazirlik = document.getElementById("pageHazirlik");
+    const pageHadis = document.getElementById("pageHadis");
+    const pageNamaz = document.getElementById("pageNamaz");
+    const pageYoneticiAuth = document.getElementById("pageYoneticiAuth");
+    const pageYoneticiPanel = document.getElementById("pageYoneticiPanel");
+    const pageSettings = document.getElementById("pageSettings");
+
+    const ALL_PAGES = [
+      pageHome, pageGunlukGroups, pageGunlukDetail,
+      pageTalebeGroups, pageTalebeDetail,
+      pageRaporGroups, pageRaporStudents, pageRaporDetail,
+      pageDashboard, pageHazirlik, pageHadis, pageNamaz,
+      pageYoneticiAuth, pageYoneticiPanel, pageSettings
+    ];
+
+    const datePicker = document.getElementById("datePicker");
+    const raporMonthInput = document.getElementById("raporMonthInput");
+    const dashMonthInput = document.getElementById("dashMonthInput");
+    const dashGroupFilter = document.getElementById("dashGroupFilter");
+    const namazDateInput = document.getElementById("namazDateInput");
+
+    raporMonthInput.value = selectedRaporMonth;
+    dashMonthInput.value = selectedRaporMonth;
+    namazDateInput.value = getTodayISO();
+
+    function getTodayISO() {
       const now = new Date();
-      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
-      document.getElementById("live-clock").textContent = now.toLocaleDateString('en-US', options);
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    function initGoldParticles() {
-      const hero = document.getElementById("hero-banner");
-      if (!hero || hero.querySelector(".gold-particles")) return;
-      const wrap = document.createElement("div");
-      wrap.className = "gold-particles";
-      for (let i = 0; i < 16; i++) {
-        const dot = document.createElement("span");
-        dot.className = "gold-dot";
-        const size = (Math.random() * 4 + 2.5).toFixed(1);
-        dot.style.width = size + "px";
-        dot.style.height = size + "px";
-        dot.style.left = (Math.random() * 100).toFixed(1) + "%";
-        dot.style.animationDuration = (Math.random() * 5 + 5).toFixed(1) + "s";
-        dot.style.animationDelay = (Math.random() * 5).toFixed(1) + "s";
-        wrap.appendChild(dot);
-      }
-      hero.insertBefore(wrap, hero.firstChild);
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
     }
 
-    function renderQuote() {
-      const list = config.quotes;
-      if (!list || list.length === 0) return;
-      if (currentQuoteIdx >= list.length) currentQuoteIdx = 0;
-      if (currentQuoteIdx < 0) currentQuoteIdx = list.length - 1;
-
-      document.getElementById("quote-text").textContent = list[currentQuoteIdx].text;
-      document.getElementById("quote-author").textContent = list[currentQuoteIdx].author;
-
-      const nav = document.getElementById("quote-nav");
-      if (list.length > 1) {
-        nav.style.display = "flex";
-        document.getElementById("quote-counter").textContent = (currentQuoteIdx + 1) + " / " + list.length;
-      } else {
-        nav.style.display = "none";
-      }
+    function parseISO(isoStr) {
+      const p = isoStr.split("-").map(Number);
+      return new Date(p[0], p[1] - 1, p[2]);
     }
 
-    function changeQuote(dir) {
-      const qt = document.getElementById("quote-text");
-      const qa = document.getElementById("quote-author");
-      qt.classList.add("quote-fade");
-      qa.classList.add("quote-fade");
-      setTimeout(() => {
-        currentQuoteIdx += dir;
-        renderQuote();
-        qt.classList.remove("quote-fade");
-        qa.classList.remove("quote-fade");
-      }, 220);
-      resetQuoteTimer();
+    function toISO(dt) {
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
     }
 
-    function resetQuoteTimer() {
-      if (quoteTimer) clearInterval(quoteTimer);
-      if (config.quotes && config.quotes.length > 1) {
-        quoteTimer = setInterval(() => {
-          changeQuote(1);
-        }, 7000);
-      }
+    function addDaysISO(isoStr, diff) {
+      const dt = parseISO(isoStr);
+      dt.setDate(dt.getDate() + diff);
+      return toISO(dt);
     }
 
-    function renderPortal() {
-      document.getElementById("site-title").textContent = config.title;
-      document.getElementById("site-subtitle").textContent = config.subtitle;
-      document.title = config.title;
-
-      const logoEl = document.getElementById("logo-container");
-      if (config.logoUrl && config.logoUrl.trim() !== "") {
-        logoEl.outerHTML = `<img id="logo-container" src="${config.logoUrl}" alt="Logo">`;
-      }
-
-      document.getElementById("hero-title").textContent = config.home.heroTitle;
-
-      const heroBanner = document.getElementById("hero-banner");
-      if (config.home.heroBgUrl && config.home.heroBgUrl.trim() !== "") {
-        heroBanner.style.backgroundImage = `url('${config.home.heroBgUrl}')`;
-      } else {
-        heroBanner.style.backgroundImage = "none";
-      }
-
-      renderQuote();
-      resetQuoteTimer();
-      switchTab(currentTab);
+    function formatTurkishDate(isoStr) {
+      const dt = parseISO(isoStr);
+      return `${DAYS_TR[dt.getDay()]} ${dt.getDate()} ${MONTHS_TR[dt.getMonth()]} ${dt.getFullYear()}`;
     }
 
-    function switchTab(tab) {
-      currentTab = tab;
-      const homeSec = document.getElementById("home-section");
-      const listSec = document.getElementById("list-section");
+    function formatBengaliMonthYear(ym) {
+      const [y, m] = ym.split("-").map(Number);
+      return `${MONTHS_BN[(m || 1) - 1]}${y}`;
+    }
 
-      if (tab === "home") {
-        homeSec.style.display = "block";
-        listSec.style.display = "none";
-        return;
-      }
+    function toBengaliDigits(num) {
+      const map = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+      return String(num).replace(/\d/g, (d) => map[Number(d)]);
+    }
 
-      homeSec.style.display = "none";
-      listSec.style.display = "block";
-
-      const titles = {
-        attendance: "Attendance",
-        programs: "Programs",
-        dashboard: "Admin Dashboard"
-      };
-      document.getElementById("current-section-title").textContent = titles[tab] || tab;
-
-      const container = document.getElementById("card-container");
-      container.innerHTML = "";
-
-      const items = config[tab] || [];
-      items.forEach((item, idx) => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.style.animationDelay = (idx * 0.06) + "s";
-        card.onclick = () => {
-          if (item.external || (item.url && item.url.includes("docs.google.com/spreadsheets"))) {
-            const targetUrl = (tab === "dashboard" && item.url.includes("docs.google.com/spreadsheets")) ? latestSheetUrl : item.url;
-            window.open(targetUrl, "_blank");
-          } else {
-            openViewer(item.name, item.url);
-          }
-        };
-
-        const isImg = item.icon && (item.icon.startsWith("http") || item.icon.startsWith("data:") || item.icon.endsWith(".png") || item.icon.endsWith(".jpg"));
-        const iconHtml = isImg ? `<img src="${item.icon}" alt="">` : (item.icon || "📘");
-
-        card.innerHTML = `
-          <div class="card-icon">${iconHtml}</div>
-          <div class="card-title">${item.name}</div>
-          <div class="card-sub">${item.sub || ""}</div>
-        `;
-        container.appendChild(card);
+    function navigateTo(targetPage) {
+      ALL_PAGES.forEach((p) => {
+        p.classList.add("hidden");
+        p.classList.remove("page-transition");
       });
+      targetPage.classList.remove("hidden");
+      void targetPage.offsetWidth;
+      targetPage.classList.add("page-transition");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function openViewer(title, url) {
-      document.getElementById("viewer-title").textContent = title;
-      const loader = document.getElementById("iframe-loader");
-      loader.style.display = "flex";
-      loader.style.opacity = "1";
-      document.getElementById("app-iframe").src = url;
-      document.getElementById("app-viewer").style.display = "flex";
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.add("hidden"), 2300);
     }
 
-    function hideLoader() {
-      const loader = document.getElementById("iframe-loader");
-      if (!loader) return;
-      loader.style.opacity = "0";
-      setTimeout(() => { loader.style.display = "none"; }, 350);
+    function playAllahRaziOlsun() {
+      blessingOverlay.classList.remove("hidden");
+      clearTimeout(playAllahRaziOlsun._timer);
+      playAllahRaziOlsun._timer = setTimeout(() => {
+        blessingOverlay.classList.add("hidden");
+      }, 1900);
     }
 
-    function closeViewer() {
-      document.getElementById("app-viewer").style.display = "none";
-      document.getElementById("app-iframe").src = "";
+    function loadMutiaraAndDesign() {
+      const savedMutiara = localStorage.getItem(STORAGE_KEYS.mutiara);
+      const text = savedMutiara || "Kur'an kalbin nurudur; her gün bir yaprak bile olsa onunla diril.";
+      mutiaraDisplay.textContent = `"${text}"`;
+      mutiaraEditInput.value = text;
+
+      let cfg = { theme: "klasik", corner: "standart", anim: "acik" };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.design);
+        if (raw) cfg = { ...cfg, ...JSON.parse(raw) };
+      } catch (_) {}
+
+      document.getElementById("setThemeSelect").value = cfg.theme;
+      document.getElementById("setCornerSelect").value = cfg.corner;
+      document.getElementById("setAnimSelect").value = cfg.anim;
+      applyDesign(cfg);
+
+      try {
+        const rawNamaz = localStorage.getItem(STORAGE_KEYS.namaz);
+        if (rawNamaz) namazEntries = JSON.parse(rawNamaz);
+      } catch (_) {}
     }
 
-    function openPinModal(action) {
-      pendingPinAction = action;
-      const inp = document.getElementById("pin-input");
-      inp.value = "";
-      inp.placeholder = "Enter PIN";
-      inp.classList.remove("shake-box");
-      document.getElementById("pin-modal").style.display = "flex";
-      setTimeout(() => inp.focus(), 100);
+    function applyDesign(cfg) {
+      document.body.setAttribute("data-theme", cfg.theme);
+      document.body.setAttribute("data-corner", cfg.corner);
+      if (cfg.anim === "kapali") document.body.classList.add("no-anim");
+      else document.body.classList.remove("no-anim");
+      localStorage.setItem(STORAGE_KEYS.design, JSON.stringify(cfg));
     }
 
-    function verifyPin() {
-      const inp = document.getElementById("pin-input");
-      if (inp.value === ADMIN_PIN) {
-        closeModal("pin-modal");
-        if (pendingPinAction === "dashboard") {
-          switchTab("dashboard");
-        } else {
-          openAdminSettings();
-        }
-      } else {
-        inp.classList.remove("shake-box");
-        void inp.offsetWidth;
-        inp.classList.add("shake-box");
-        inp.value = "";
-        inp.placeholder = "Wrong PIN! Try again";
-      }
-    }
-
-    document.getElementById("pin-input").addEventListener("keypress", function(e) {
-      if (e.key === "Enter") verifyPin();
+    ["setThemeSelect", "setCornerSelect", "setAnimSelect"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", () => {
+        applyDesign({
+          theme: document.getElementById("setThemeSelect").value,
+          corner: document.getElementById("setCornerSelect").value,
+          anim: document.getElementById("setAnimSelect").value
+        });
+        showToast("Ayarlar kaydedildi");
+      });
     });
 
-    function closeModal(id) {
-      document.getElementById(id).style.display = "none";
+    async function parseSafeJson(response) {
+      const rawText = await response.text();
+      try {
+        return JSON.parse(rawText);
+      } catch (_) {
+        throw new Error("Sunucu yanıtı okunamadı. Apps Script URL bağlantısını kontrol edin.");
+      }
     }
 
-    function openAdminSettings() {
-      document.getElementById("edit-title").value = config.title;
-      document.getElementById("edit-logo").value = config.logoUrl || "";
-      document.getElementById("edit-hero-title").value = config.home.heroTitle;
-      document.getElementById("edit-hero-bg").value = config.home.heroBgUrl || "";
-      renderEditQuotes();
-      renderEditList("attendance");
-      renderEditList("programs");
-      renderEditList("dashboard");
-      document.getElementById("admin-modal").style.display = "flex";
+    function isHolidayISO(isoStr) {
+      if (parseISO(isoStr).getDay() === 0) return true;
+      return holidays.some((h) => h.start && isoStr >= h.start && isoStr <= (h.end || h.start));
     }
 
-    function renderEditQuotes() {
-      const box = document.getElementById("edit-quotes-list");
-      box.innerHTML = "";
-      config.quotes.forEach((q, idx) => {
-        const row = document.createElement("div");
-        row.className = "edit-item-row";
-        row.innerHTML = `
-          <textarea rows="2" placeholder="Quote text..." style="width:100%; padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.84rem;" onchange="config.quotes[${idx}].text=this.value">${q.text}</textarea>
-          <div class="edit-item-top">
-            <input type="text" value="${q.author}" placeholder="— Author Name" onchange="config.quotes[${idx}].author=this.value">
-            <button class="mini-btn" onclick="moveQuote(${idx}, -1)">▲</button>
-            <button class="mini-btn" onclick="moveQuote(${idx}, 1)">▼</button>
-            <button class="mini-btn del" onclick="deleteQuote(${idx})">✕</button>
-          </div>
+    function isExemptForStudent(student, isoStr) {
+      if (isHolidayISO(isoStr)) return true;
+      if (student.examDays > 0 && student.examStart) {
+        const endExam = addDaysISO(student.examStart, Math.min(3, Number(student.examDays)) - 1);
+        if (isoStr >= student.examStart && isoStr <= endExam) return true;
+      }
+      if (student.controlDate) {
+        const prevD = addDaysISO(student.controlDate, -1);
+        const nextD = addDaysISO(student.controlDate, 1);
+        if (isoStr === prevD || isoStr === student.controlDate || isoStr === nextD) return true;
+      }
+      return false;
+    }
+
+    function syncGroups() {
+      if (!groups.length) groups = JSON.parse(JSON.stringify(DEFAULT_GROUPS));
+      const ids = new Set(groups.map((g) => g.id));
+      students.forEach((st, i) => {
+        const gid = String(st.group || groups[0].id).trim();
+        st.group = gid;
+        st.examDays = Math.min(3, Math.max(0, Number(st.examDays) || 0));
+        st.examStart = st.examStart || "";
+        st.controlDate = st.controlDate || "";
+        if (!ids.has(gid)) {
+          ids.add(gid);
+          groups.push({
+            id: gid,
+            title: gid,
+            leader: `Hoca ${groups.length + 1}`,
+            flower: EMOJI.flowers[(groups.length + i) % EMOJI.flowers.length]
+          });
+        }
+      });
+
+      const prevFilter = dashGroupFilter.value;
+      dashGroupFilter.innerHTML = `<option value="ALL">Tüm Gruplar</option>`;
+      groups.forEach((g) => {
+        const opt = document.createElement("option");
+        opt.value = g.id;
+        opt.textContent = `${g.flower || "🌸"} ${g.title}`;
+        dashGroupFilter.appendChild(opt);
+      });
+      if ([...dashGroupFilter.options].some((o) => o.value === prevFilter)) dashGroupFilter.value = prevFilter;
+    }
+
+    function getGroupObj(gid) { return groups.find((g) => g.id === gid) || groups[0]; }
+    function getGroupFlower(gid) {
+      const g = getGroupObj(gid);
+      if (g && g.flower) return g.flower;
+      const idx = Math.max(0, groups.findIndex((x) => x.id === gid));
+      return EMOJI.flowers[idx % EMOJI.flowers.length];
+    }
+    function getStudentsByGroup(gid) { return students.filter((s) => (s.group || groups[0].id) === gid); }
+
+    function normalizeEntries() {
+      const next = {};
+      students.forEach((st) => {
+        const prev = dailyEntries[st.id];
+        const status = typeof prev === "object" && prev ? (prev.status || "Setor") : (typeof prev === "string" && prev ? prev : "Setor");
+        next[st.id] = { status, juz: Number(st.juz) || 1, tur: Number(st.tur) || 1 };
+      });
+      dailyEntries = next;
+    }
+
+    async function loadData(dateStr) {
+      const cleanUrl = (SCRIPT_URL || "").trim();
+      if (!cleanUrl || cleanUrl.startsWith("BURAYA_")) {
+        throw new Error("SCRIPT_URL belum diisi pada index.html.");
+      }
+      currentDate = dateStr;
+      datePicker.value = currentDate;
+      turkishDateDisplay.textContent = formatTurkishDate(currentDate);
+
+      const url = `${cleanUrl}?action=getInitialData&pin=${encodeURIComponent(currentPin)}&date=${encodeURIComponent(currentDate)}`;
+      const res = await fetch(url);
+      const data = await parseSafeJson(res);
+      if (!data.ok) throw new Error(data.error || "Hatalı PIN kodu!");
+
+      if (Array.isArray(data.groups) && data.groups.length) {
+        groups = data.groups.map((g, idx) => ({
+          id: String(g.id || `Grup ${idx + 1}`).trim(),
+          title: String(g.title || g.id || `Grup ${idx + 1}`).trim(),
+          leader: String(g.leader || `Hoca ${idx + 1}`).trim(),
+          flower: String(g.flower || EMOJI.flowers[idx % EMOJI.flowers.length]).trim()
+        }));
+      }
+
+      students = (data.students || []).map((st) => ({ ...st, group: String(st.group || groups[0].id).trim() }));
+      holidays = Array.isArray(data.holidays) ? data.holidays : [];
+      allLogs = Array.isArray(data.logs) ? data.logs : [];
+      monthlyHistory = Array.isArray(data.monthlyHistory) ? data.monthlyHistory : [];
+      dailyEntries = data.dailyStatus || {};
+
+      syncGroups();
+      normalizeEntries();
+      renderGroupSelectionPages();
+      renderHolidayList();
+    }
+
+    function getMissingDatesForGroup(groupId, ym) {
+      const [y, m] = ym.split("-").map(Number);
+      const lastDayOfMonth = new Date(y, m, 0).getDate();
+      const todayISO = getTodayISO();
+      const currentYM = todayISO.slice(0, 7);
+
+      let maxDay = lastDayOfMonth;
+      if (ym === currentYM) maxDay = Math.min(lastDayOfMonth, Number(todayISO.slice(8, 10)));
+      else if (ym > currentYM) return [];
+
+      const grpStudents = getStudentsByGroup(groupId);
+      if (!grpStudents.length) return [];
+
+      const loggedByDate = new Set(
+        allLogs.filter((l) => grpStudents.some((s) => String(s.id) === String(l.studentId))).map((l) => l.date)
+      );
+
+      const missing = [];
+      for (let d = 1; d <= maxDay; d++) {
+        const iso = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        if (isHolidayISO(iso)) continue;
+        if (!loggedByDate.has(iso)) missing.push(iso);
+      }
+      return missing;
+    }
+
+    function renderGroupSelectionPages() {
+      const gGrid = document.getElementById("gunlukGroupsGrid");
+      const tGrid = document.getElementById("talebeGroupsGrid");
+      const rGrid = document.getElementById("raporGroupsGrid");
+      gGrid.innerHTML = "";
+      tGrid.innerHTML = "";
+      rGrid.innerHTML = "";
+
+      groups.forEach((grp) => {
+        const flower = getGroupFlower(grp.id);
+        const count = getStudentsByGroup(grp.id).length;
+        const inner = `
+          <div class="group-pick-top"><span>${flower}</span><span class="group-pick-count">${count} Talebe</span></div>
+          <div class="group-pick-title">${grp.title}</div>
+          <div class="group-pick-hoca">${EMOJI.teacher} Hoca: ${grp.leader || "-"}</div>
         `;
-        box.appendChild(row);
+
+        const gBtn = document.createElement("button");
+        gBtn.type = "button";
+        gBtn.className = "group-pick-btn";
+        gBtn.innerHTML = inner;
+        gBtn.addEventListener("click", () => {
+          selectedGunlukGroupId = grp.id;
+          renderGunlukDetailPage();
+          navigateTo(pageGunlukDetail);
+        });
+        gGrid.appendChild(gBtn);
+
+        const tBtn = document.createElement("button");
+        tBtn.type = "button";
+        tBtn.className = "group-pick-btn";
+        tBtn.innerHTML = inner;
+        tBtn.addEventListener("click", () => {
+          selectedTalebeGroupId = grp.id;
+          renderTalebeDetailPage();
+          navigateTo(pageTalebeDetail);
+        });
+        tGrid.appendChild(tBtn);
+
+        const rBtn = document.createElement("button");
+        rBtn.type = "button";
+        rBtn.className = "group-pick-btn";
+        rBtn.innerHTML = inner;
+        rBtn.addEventListener("click", () => {
+          selectedRaporGroupId = grp.id;
+          renderRaporStudentsPage();
+          navigateTo(pageRaporStudents);
+        });
+        rGrid.appendChild(rBtn);
       });
     }
 
-    function addQuote() {
-      config.quotes.push({ text: "Write your inspirational quote here...", author: "— Author" });
-      renderEditQuotes();
+    function renderGunlukDetailPage() {
+      if (!selectedGunlukGroupId) return;
+      const grp = getGroupObj(selectedGunlukGroupId);
+      const flower = getGroupFlower(selectedGunlukGroupId);
+      const list = getStudentsByGroup(selectedGunlukGroupId);
+
+      document.getElementById("gunlukDetailTitle").textContent = `📖 ${flower} ${grp.title}`;
+      document.getElementById("gunlukHocaBadge").textContent = `${EMOJI.teacher} Hoca: ${grp.leader || "-"}`;
+      document.getElementById("waPreviewTitle").textContent = `📜 ${flower} ${grp.title} WhatsApp Önizlemesi`;
+
+      const missingBox = document.getElementById("missingDatesBox");
+      const missing = getMissingDatesForGroup(selectedGunlukGroupId, currentDate.slice(0, 7));
+      if (missing.length > 0) {
+        missingBox.classList.remove("hidden");
+        missingBox.innerHTML = `<div>⚠️ Uyarı: Bu grupta şu tarihlerde ders kaydı eksik:</div><div class="missing-chips" id="missingChipsWrap"></div>`;
+        const wrap = missingBox.querySelector("#missingChipsWrap");
+        missing.forEach((mISO) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "missing-date-btn";
+          btn.textContent = `📅 ${formatTurkishDate(mISO)} Doldur`;
+          btn.addEventListener("click", async () => {
+            await loadData(mISO);
+            renderGunlukDetailPage();
+          });
+          wrap.appendChild(btn);
+        });
+      } else {
+        missingBox.classList.add("hidden");
+        missingBox.innerHTML = "";
+      }
+
+      const listEl = document.getElementById("gunlukStudentList");
+      listEl.innerHTML = "";
+      const sundayNow = isHolidayISO(currentDate);
+
+      if (!list.length) {
+        listEl.innerHTML = `<div class="student-card">Bu grupta henüz talebe bulunmuyor.</div>`;
+      } else {
+        list.forEach((st, idx) => {
+          const entry = dailyEntries[st.id] || { status: "Setor" };
+          const exemptStudent = isExemptForStudent(st, currentDate);
+          const card = document.createElement("div");
+          card.className = "student-card";
+
+          const top = document.createElement("div");
+          top.className = "student-top";
+          top.innerHTML = `
+            <span class="student-name">${idx + 1}. ${st.name}</span>
+            <span class="juz-tur-pill">Cüz ${st.juz || 1} • Tur ${st.tur || 1}${exemptStudent ? " • Tatil/Sınav/Kontrol" : ""}</span>
+          `;
+
+          const grpRow = document.createElement("div");
+          grpRow.className = "status-group";
+          STATUS_OPTIONS.forEach((opt) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "st-btn" + (!sundayNow && entry.status === opt.key ? ` ${opt.cls}` : "");
+            btn.textContent = opt.label;
+            btn.addEventListener("click", () => {
+              dailyEntries[st.id].status = opt.key;
+              renderGunlukDetailPage();
+            });
+            grpRow.appendChild(btn);
+          });
+
+          card.appendChild(top);
+          card.appendChild(grpRow);
+          listEl.appendChild(card);
+        });
+      }
+
+      document.getElementById("waPreview").textContent = buildWhatsAppMessage();
     }
 
-    function moveQuote(idx, dir) {
-      const target = idx + dir;
-      if (target < 0 || target >= config.quotes.length) return;
-      const temp = config.quotes[idx];
-      config.quotes[idx] = config.quotes[target];
-      config.quotes[target] = temp;
-      renderEditQuotes();
+    function buildWhatsAppMessage() {
+      const grp = getGroupObj(selectedGunlukGroupId);
+      const flower = getGroupFlower(selectedGunlukGroupId);
+      const list = getStudentsByGroup(selectedGunlukGroupId);
+      const lines = [
+        `${flower}${formatTurkishDate(currentDate)}${flower}`,
+        `${EMOJI.teacher}: ${grp.leader || "Hoca"}`,
+        `ders veren :`
+      ];
+      list.forEach((st, idx) => {
+        const entry = dailyEntries[st.id] || { status: "Setor" };
+        const found = STATUS_OPTIONS.find((o) => o.key === entry.status) || STATUS_OPTIONS[0];
+        lines.push(`${idx + 1}. ${st.name}${found.icon}`);
+      });
+      return lines.join("\n");
     }
 
-    function deleteQuote(idx) {
-      if (config.quotes.length <= 1) {
-        alert("At least one quote must remain.");
+    function renderTalebeDetailPage() {
+      if (!selectedTalebeGroupId) return;
+      const grp = getGroupObj(selectedTalebeGroupId);
+      const flower = getGroupFlower(selectedTalebeGroupId);
+
+      document.getElementById("talebeDetailTitle").textContent = `👥 ${flower} ${grp.title}`;
+      document.getElementById("talebeGroupLabel").textContent = `${flower} ${grp.title} Talebe Listesi`;
+      const hocaInp = document.getElementById("talebeHocaInput");
+      hocaInp.value = grp.leader || "";
+      hocaInp.oninput = () => {
+        grp.leader = hocaInp.value;
+        renderGroupSelectionPages();
+      };
+
+      const list = getStudentsByGroup(selectedTalebeGroupId);
+      const tList = document.getElementById("talebeList");
+      tList.innerHTML = "";
+
+      if (!list.length) {
+        tList.innerHTML = `<div class="student-card">Bu grupta talebe yok. '+ Talebe Ekle' butonuna basın.</div>`;
         return;
       }
-      config.quotes.splice(idx, 1);
-      renderEditQuotes();
-    }
 
-    function renderEditList(type) {
-      const box = document.getElementById("edit-" + type + "-list");
-      box.innerHTML = "";
-      config[type].forEach((item, idx) => {
-        const row = document.createElement("div");
-        row.className = "edit-item-row";
-        row.innerHTML = `
-          <div class="edit-item-top">
-            <input type="text" value="${item.name}" placeholder="Name" onchange="config['${type}'][${idx}].name=this.value">
-            <input type="text" value="${item.icon}" placeholder="Icon/URL" style="max-width:95px;" onchange="config['${type}'][${idx}].icon=this.value">
-            <button class="mini-btn" onclick="moveItem('${type}', ${idx}, -1)">▲</button>
-            <button class="mini-btn" onclick="moveItem('${type}', ${idx}, 1)">▼</button>
-            <button class="mini-btn del" onclick="deleteItem('${type}', ${idx})">✕</button>
+      list.forEach((st) => {
+        const card = document.createElement("div");
+        card.className = "student-card";
+        card.innerHTML = `
+          <div class="talebe-edit-row">
+            <div>
+              <span class="field-lbl">Ad Soyad</span>
+              <input type="text" class="t-name" style="width:100%;" value="${st.name}" placeholder="Ad Soyad" />
+            </div>
+            <div>
+              <span class="field-lbl">Cüz</span>
+              <input type="number" min="1" max="30" class="t-juz" style="width:100%;" value="${st.juz || 1}" />
+            </div>
+            <div>
+              <span class="field-lbl">Tur</span>
+              <input type="number" min="1" max="99" class="t-tur" style="width:100%;" value="${st.tur || 1}" />
+            </div>
           </div>
-          <input type="text" value="${item.url}" placeholder="Link URL" style="padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.8rem;" onchange="config['${type}'][${idx}].url=this.value">
+          <div class="special-sched-row">
+            <div>
+              <span class="field-lbl">Sınav Gün (Max 3)</span>
+              <input type="number" min="0" max="3" class="t-exam-days" style="width:100%;" value="${st.examDays || 0}" />
+            </div>
+            <div>
+              <span class="field-lbl">Sınav Başlangıç</span>
+              <input type="date" class="t-exam-start" style="width:100%;" value="${st.examStart || ""}" />
+            </div>
+            <div>
+              <span class="field-lbl">3 Aylık Kontrol</span>
+              <input type="date" class="t-control-date" style="width:100%;" value="${st.controlDate || ""}" />
+            </div>
+          </div>
         `;
-        box.appendChild(row);
+        card.querySelector(".t-name").addEventListener("input", (e) => { st.name = e.target.value; });
+        card.querySelector(".t-juz").addEventListener("input", (e) => { st.juz = Math.max(1, Number(e.target.value) || 1); });
+        card.querySelector(".t-tur").addEventListener("input", (e) => { st.tur = Math.max(1, Number(e.target.value) || 1); });
+        card.querySelector(".t-exam-days").addEventListener("input", (e) => { st.examDays = Math.min(3, Math.max(0, Number(e.target.value) || 0)); });
+        card.querySelector(".t-exam-start").addEventListener("input", (e) => { st.examStart = e.target.value; });
+        card.querySelector(".t-control-date").addEventListener("input", (e) => { st.controlDate = e.target.value; });
+        tList.appendChild(card);
       });
     }
 
-    function moveItem(type, idx, dir) {
-      const target = idx + dir;
-      if (target < 0 || target >= config[type].length) return;
-      const temp = config[type][idx];
-      config[type][idx] = config[type][target];
-      config[type][target] = temp;
-      renderEditList(type);
+    function computeMonthlyStatsForStudent(student, ym) {
+      const monthLogs = allLogs.filter(
+        (l) => String(l.studentId) === String(student.id) && l.date.slice(0, 7) === ym && !isExemptForStudent(student, l.date)
+      );
+      let setor = 0, vermeyen = 0, izinHasta = 0;
+      monthLogs.forEach((l) => {
+        if (l.status === "Setor") setor++;
+        else if (l.status === "Tidak Setor") vermeyen++;
+        else if (l.status === "Izin" || l.status === "Sakit") izinHasta++;
+      });
+      return { setor, vermeyen, izinHasta, totalWorkDays: setor + vermeyen + izinHasta };
     }
 
-    function deleteItem(type, idx) {
-      config[type].splice(idx, 1);
-      renderEditList(type);
+    function buildBengaliParentReport(student, ym) {
+      const grp = getGroupObj(student.group);
+      const stats = computeMonthlyStatsForStudent(student, ym);
+      const monthBn = formatBengaliMonthYear(ym);
+      const hocaName = grp && grp.leader ? grp.leader : "Hoca";
+
+      return [
+        `*ঝিনাইদহ ফারুকিয়া*`,
+        `*হিফজ বিভাগ*`,
+        `মাসিক পড়া মূল্যায়ন প্রতিবেদন ${monthBn}`,
+        ``,
+        `শিক্ষার্থীর নাম: *${student.name}*`,
+        ``,
+        `*মোট কার্যদিবস: ${toBengaliDigits(stats.totalWorkDays)} দিন*`,
+        `*নিয়মিত পড়া দিয়েছে: ${toBengaliDigits(stats.setor)} দিন*`,
+        `*পড়া দিতে পারেনি: ${toBengaliDigits(stats.vermeyen)} দিন*`,
+        `* বিশেষ কারণে ক্লাসে অনুপস্থিত: ${toBengaliDigits(stats.izinHasta)} দিন*`,
+        ``,
+        `বিশেষ অনুরোধ:পড়াশোনায় মনোযোগ ও নিয়মিত পড়ার অভ্যাস ফেরাতে বেশি বেশি আল্লাহর সাহায্য চাওয়া , ব্যক্তিগত আমল  বৃদ্ধি, প্রতিদিনের পড়া প্রতিদিন শেষ না করে ঘুমাতে না যাওয়া ।অভিভাবক তদারকি ও সহযোগিতা প্রয়োজন।`,
+        ``,
+        `ধন্যবাদ,`,
+        `_${hocaName}_`
+      ].join("\n");
     }
 
-    function addItem(type) {
-      config[type].push({ name: "New Item", sub: "Details", icon: "📌", url: SCRIPT_URL, external: false });
-      renderEditList(type);
-    }
+    function renderRaporStudentsPage() {
+      if (!selectedRaporGroupId) return;
+      const grp = getGroupObj(selectedRaporGroupId);
+      const flower = getGroupFlower(selectedRaporGroupId);
+      const list = getStudentsByGroup(selectedRaporGroupId);
 
-    function saveAdminChanges() {
-      config.title = document.getElementById("edit-title").value;
-      config.logoUrl = document.getElementById("edit-logo").value;
-      config.home.heroTitle = document.getElementById("edit-hero-title").value;
-      config.home.heroBgUrl = document.getElementById("edit-hero-bg").value;
-      localStorage.setItem("jsaf_portal_config_v8", JSON.stringify(config));
-      renderPortal();
-      closeModal("admin-modal");
-      alert("Changes saved on this device!");
-    }
+      document.getElementById("raporStudentsTitle").textContent = `📊 ${flower} ${grp.title} • Talebe Seçin`;
+      const rList = document.getElementById("raporStudentList");
+      rList.innerHTML = "";
 
-    function copyConfigForGithub() {
-      saveAdminChanges();
-      const text = "const DEFAULT_CONFIG = " + JSON.stringify(config, null, 2) + ";";
-      navigator.clipboard.writeText(text).then(() => {
-        alert("Config copied! Paste it to replace DEFAULT_CONFIG in GitHub index.html to make it permanent for all users.");
+      if (!list.length) {
+        rList.innerHTML = `<div class="student-card">Bu grupta talebe bulunmuyor.</div>`;
+        return;
+      }
+
+      list.forEach((st) => {
+        const stStats = computeMonthlyStatsForStudent(st, selectedRaporMonth);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "group-pick-btn";
+        btn.style.width = "100%";
+        btn.style.marginBottom = "8px";
+        btn.innerHTML = `
+          <div class="group-pick-top">
+            <span class="group-pick-title">${st.name}</span>
+            <span class="group-pick-count">Setor: ${stStats.setor} • Vermeyen: ${stStats.vermeyen}</span>
+          </div>
+          <div class="group-pick-hoca">İzin+Hasta: ${stStats.izinHasta} gün • Raporu Aç →</div>
+        `;
+        btn.addEventListener("click", () => {
+          selectedRaporStudentId = st.id;
+          renderRaporDetailPage();
+          navigateTo(pageRaporDetail);
+        });
+        rList.appendChild(btn);
       });
     }
 
-    initGoldParticles();
-    renderPortal();
+    function renderRaporDetailPage() {
+      const st = students.find((s) => String(s.id) === String(selectedRaporStudentId));
+      if (!st) return;
+      document.getElementById("raporDetailTitle").textContent = `📊 ${st.name}`;
+      document.getElementById("bengaliReportPreview").textContent = buildBengaliParentReport(st, selectedRaporMonth);
+    }
+
+    function renderDashboardPage() {
+      const ym = dashMonthInput.value || getTodayISO().slice(0, 7);
+      const filterG = dashGroupFilter.value || "ALL";
+      const targetGroups = filterG === "ALL" ? groups : groups.filter((g) => g.id === filterG);
+
+      let sumSetor = 0, sumVermeyen = 0;
+      const barsEl = document.getElementById("groupChartBars");
+      barsEl.innerHTML = "";
+
+      targetGroups.forEach((grp) => {
+        const gStudents = getStudentsByGroup(grp.id);
+        let gSetor = 0, gVermeyen = 0;
+        gStudents.forEach((st) => {
+          const c = computeMonthlyStatsForStudent(st, ym);
+          gSetor += c.setor;
+          gVermeyen += c.vermeyen;
+        });
+        sumSetor += gSetor;
+        sumVermeyen += gVermeyen;
+        const tot = gSetor + gVermeyen;
+        const pct = tot > 0 ? Math.round((gSetor / tot) * 100) : 0;
+
+        const prevMonths = monthlyHistory
+          .filter((m) => m.group === grp.id && m.month < ym)
+          .map((m) => m.month)
+          .filter((v, i, a) => a.indexOf(v) === i)
+          .sort()
+          .slice(-2)
+          .map((mKey) => {
+            const rowsM = monthlyHistory.filter((r) => r.group === grp.id && r.month === mKey);
+            const sM = rowsM.reduce((a, b) => a + b.setor, 0);
+            const vM = rowsM.reduce((a, b) => a + b.vermeyen, 0);
+            const tM = sM + vM;
+            return `${mKey}: %${tM > 0 ? Math.round((sM / tM) * 100) : 0}`;
+          });
+
+        const row = document.createElement("div");
+        row.className = "bar-row";
+        row.innerHTML = `
+          <div class="bar-meta">
+            <span>${getGroupFlower(grp.id)} ${grp.title} (${pct}% • Setor ${gSetor} / Vermeyen ${gVermeyen})</span>
+            <span>${prevMonths.length ? prevMonths.join(" • ") : ym}</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+        `;
+        barsEl.appendChild(row);
+      });
+
+      const totalAll = sumSetor + sumVermeyen;
+      document.getElementById("kpiSetorVal").textContent = String(sumSetor);
+      document.getElementById("kpiVermeyenVal").textContent = String(sumVermeyen);
+      document.getElementById("kpiRateVal").textContent = `%${totalAll > 0 ? Math.round((sumSetor / totalAll) * 100) : 0}`;
+
+      const poolStudents = filterG === "ALL" ? students : getStudentsByGroup(filterG);
+      const ranked = poolStudents
+        .map((st) => {
+          const c = computeMonthlyStatsForStudent(st, ym);
+          const denom = c.setor + c.vermeyen;
+          return { student: st, ...c, consistency: denom > 0 ? c.setor / denom : 0 };
+        })
+        .sort((a, b) => (b.setor - a.setor) || (b.consistency - a.consistency) || (a.vermeyen - b.vermeyen));
+
+      const rankBox = document.getElementById("rankListBox");
+      rankBox.innerHTML = "";
+      if (!ranked.length) {
+        rankBox.innerHTML = `<div class="rank-item">Veri bulunamadı.</div>`;
+      } else {
+        ranked.forEach((item, idx) => {
+          const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `${idx + 1}.`;
+          const div = document.createElement("div");
+          div.className = "rank-item";
+          div.innerHTML = `
+            <span>${medal} ${item.student.name} <small style="opacity:0.75;">(${item.student.group})</small></span>
+            <span>✅ ${item.setor} • ❌ ${item.vermeyen} • %${Math.round(item.consistency * 100)}</span>
+          `;
+          rankBox.appendChild(div);
+        });
+      }
+    }
+
+    function renderHadisPage() {
+      const iframe = document.getElementById("hadisIframe");
+      const warn = document.getElementById("hadisUrlWarning");
+      const tabLink = document.getElementById("openHadisTabLink");
+      const cleanHadis = (HADIS_SCRIPT_URL || "").trim();
+
+      const validUrl = cleanHadis && !cleanHadis.startsWith("BURAYA_");
+      if (!validUrl) {
+        warn.classList.remove("hidden");
+        tabLink.href = "#";
+        iframe.src = "about:blank";
+        return;
+      }
+
+      warn.classList.add("hidden");
+      tabLink.href = cleanHadis;
+      if (iframe.getAttribute("src") !== cleanHadis) {
+        iframe.src = cleanHadis;
+      }
+    }
+
+    function renderNamazPage() {
+      const nDate = namazDateInput.value || getTodayISO();
+      if (!namazEntries[nDate]) namazEntries[nDate] = {};
+      const box = document.getElementById("namazStudentList");
+      box.innerHTML = "";
+
+      if (!students.length) {
+        box.innerHTML = `<div class="student-card">Talebe listesi boş.</div>`;
+        return;
+      }
+
+      students.forEach((st, idx) => {
+        if (!namazEntries[nDate][st.id]) namazEntries[nDate][st.id] = {};
+        const stPray = namazEntries[nDate][st.id];
+        const card = document.createElement("div");
+        card.className = "student-card";
+
+        const top = document.createElement("div");
+        top.className = "student-top";
+        top.innerHTML = `<span class="student-name">${idx + 1}. ${st.name}</span><span class="juz-tur-pill">${st.group}</span>`;
+
+        const row = document.createElement("div");
+        row.className = "prayer-group";
+        VAKIT_LIST.forEach((vakit) => {
+          const active = !!stPray[vakit];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "st-btn" + (active ? " active-pray" : "");
+          btn.textContent = `${active ? "✅" : "○"} ${vakit}`;
+          btn.addEventListener("click", () => {
+            stPray[vakit] = !active;
+            renderNamazPage();
+          });
+          row.appendChild(btn);
+        });
+
+        card.appendChild(top);
+        card.appendChild(row);
+        box.appendChild(card);
+      });
+    }
+
+    function renderHolidayList() {
+      const hBox = document.getElementById("holidayListBox");
+      hBox.innerHTML = "";
+      if (!holidays.length) {
+        hBox.innerHTML = `<div class="field-lbl">Henüz tatil planı eklenmedi.</div>`;
+        return;
+      }
+      holidays.forEach((h, i) => {
+        const div = document.createElement("div");
+        div.className = "rank-item";
+        div.innerHTML = `
+          <span>🏖️ ${h.start}${h.end && h.end !== h.start ? ` → ${h.end}` : ""} (${h.note || "Tatil"})</span>
+          <button type="button" class="st-btn">Sil</button>
+        `;
+        div.querySelector("button").addEventListener("click", () => {
+          holidays.splice(i, 1);
+          renderHolidayList();
+        });
+        hBox.appendChild(div);
+      });
+    }
+
+    document.getElementById("menuGunlukBtn").addEventListener("click", () => { renderGroupSelectionPages(); navigateTo(pageGunlukGroups); });
+    document.getElementById("menuTalebeBtn").addEventListener("click", () => { renderGroupSelectionPages(); navigateTo(pageTalebeGroups); });
+    document.getElementById("menuRaporBtn").addEventListener("click", () => { renderGroupSelectionPages(); navigateTo(pageRaporGroups); });
+    document.getElementById("menuDashboardBtn").addEventListener("click", () => { renderDashboardPage(); navigateTo(pageDashboard); });
+    document.getElementById("menuHazirlikBtn").addEventListener("click", () => navigateTo(pageHazirlik));
+    document.getElementById("menuHadisBtn").addEventListener("click", () => { renderHadisPage(); navigateTo(pageHadis); });
+    document.getElementById("menuNamazBtn").addEventListener("click", () => { renderNamazPage(); navigateTo(pageNamaz); });
+
+    document.getElementById("reloadHadisFrameBtn").addEventListener("click", () => {
+      const iframe = document.getElementById("hadisIframe");
+      const cleanHadis = (HADIS_SCRIPT_URL || "").trim();
+      if (cleanHadis && !cleanHadis.startsWith("BURAYA_")) {
+        iframe.src = "about:blank";
+        setTimeout(() => { iframe.src = cleanHadis; }, 60);
+        showToast("Hadis sayfası yenileniyor...");
+      }
+    });
+
+    document.getElementById("openYoneticiBtn").addEventListener("click", () => {
+      renderHolidayList();
+      navigateTo(yoneticiUnlocked ? pageYoneticiPanel : pageYoneticiAuth);
+    });
+    document.getElementById("openSettingsBtn").addEventListener("click", () => navigateTo(pageSettings));
+
+    document.getElementById("backFromGunlukGroupsBtn").addEventListener("click", () => navigateTo(pageHome));
+    document.getElementById("backFromGunlukDetailBtn").addEventListener("click", () => { renderGroupSelectionPages(); navigateTo(pageGunlukGroups); });
+    document.getElementById("backFromTalebeGroupsBtn").addEventListener("click", () => navigateTo(pageHome));
+    document.getElementById("backFromTalebeDetailBtn").addEventListener("click", () => { renderGroupSelectionPages(); navigateTo(pageTalebeGroups); });
+    document.getElementById("backFromRaporGroupsBtn").addEventListener("click", () => navigateTo(pageHome));
+    document.getElementById("backFromRaporStudentsBtn").addEventListener("click", () => navigateTo(pageRaporGroups));
+    document.getElementById("backFromRaporDetailBtn").addEventListener("click", () => { renderRaporStudentsPage(); navigateTo(pageRaporStudents); });
+    document.getElementById("backFromDashboardBtn").addEventListener("click", () => navigateTo(pageHome));
+    document.getElementById("backFromHazirlikBtn").addEventListener("click", () => navigateTo(pageHome));
+    document.getElementById("backFromHadisBtn").addEventListener("click", () => navigateTo(pageHome));
+    document.getElementById("backFromNamazBtn").addEventListener("click", () => navigateTo(pageHome));
+    document.getElementById("backFromYoneticiAuthBtn").addEventListener("click", () => navigateTo(pageHome));
+    document.getElementById("backFromYoneticiPanelBtn").addEventListener("click", () => navigateTo(pageHome));
+    document.getElementById("backFromSettingsBtn").addEventListener("click", () => navigateTo(pageHome));
+
+    raporMonthInput.addEventListener("change", () => {
+      selectedRaporMonth = raporMonthInput.value || getTodayISO().slice(0, 7);
+      renderGroupSelectionPages();
+    });
+
+    dashMonthInput.addEventListener("change", renderDashboardPage);
+    dashGroupFilter.addEventListener("change", renderDashboardPage);
+    namazDateInput.addEventListener("change", renderNamazPage);
+
+    document.getElementById("saveNamazBtn").addEventListener("click", () => {
+      localStorage.setItem(STORAGE_KEYS.namaz, JSON.stringify(namazEntries));
+      playAllahRaziOlsun();
+    });
+
+    document.getElementById("waBengaliBtn").addEventListener("click", async () => {
+      const msg = document.getElementById("bengaliReportPreview").textContent || "";
+      if (!msg.trim()) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(msg);
+      } catch (_) {}
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+
+    document.getElementById("yoneticiUnlockBtn").addEventListener("click", () => {
+      const yPin = document.getElementById("yoneticiPinInput");
+      if (yPin.value.trim() === YONETICI_PIN) {
+        yoneticiUnlocked = true;
+        yPin.value = "";
+        renderHolidayList();
+        navigateTo(pageYoneticiPanel);
+        showToast("Yönetici paneli açıldı");
+      } else {
+        showToast("Hatalı Yönetici PIN kodu!");
+        pageYoneticiAuth.classList.remove("anim-shake");
+        void pageYoneticiAuth.offsetWidth;
+        pageYoneticiAuth.classList.add("anim-shake");
+      }
+    });
+
+    document.getElementById("addGroupActionBtn").addEventListener("click", () => {
+      const tInp = document.getElementById("newGroupTitleInput");
+      const lInp = document.getElementById("newGroupLeaderInput");
+      const fSel = document.getElementById("newGroupFlowerSelect");
+      const nextIdx = groups.length;
+      const title = tInp.value.trim() || `Grup ${nextIdx + 1}`;
+      const leader = lInp.value.trim() || `Hoca ${nextIdx + 1}`;
+      const flower = fSel.value || EMOJI.flowers[nextIdx % EMOJI.flowers.length];
+      if (groups.some((g) => g.id === title)) { showToast("Bu grup zaten var!"); return; }
+      groups.push({ id: title, title, leader, flower });
+      tInp.value = "";
+      lInp.value = "";
+      renderGroupSelectionPages();
+      showToast(`${flower} ${title} eklendi`);
+    });
+
+    document.getElementById("addHolidayBtn").addEventListener("click", () => {
+      const sInp = document.getElementById("holidayStartInput");
+      const eInp = document.getElementById("holidayEndInput");
+      const nInp = document.getElementById("holidayNoteInput");
+      const start = sInp.value;
+      const end = eInp.value || start;
+      const note = nInp.value.trim() || "Tatil";
+      if (!start) { showToast("Başlangıç tarihi seçin"); return; }
+      holidays.push({ id: "H" + Date.now(), start, end: end < start ? start : end, note });
+      sInp.value = "";
+      eInp.value = "";
+      nInp.value = "";
+      renderHolidayList();
+      showToast("Tatil planı eklendi");
+    });
+
+    async function saveAllConfigAndStudents() {
+      const cleanGroups = groups.map((g, idx) => ({
+        id: String(g.id || `Grup ${idx + 1}`).trim(),
+        title: String(g.title || g.id || `Grup ${idx + 1}`).trim(),
+        leader: String(g.leader || `Hoca ${idx + 1}`).trim(),
+        flower: String(g.flower || EMOJI.flowers[idx % EMOJI.flowers.length]).trim()
+      }));
+
+      const cleanStudents = students
+        .filter((s) => String(s.name || "").trim() !== "")
+        .map((s, idx) => ({
+          id: String(s.id || (idx + 1)),
+          name: String(s.name).trim(),
+          group: String(s.group || cleanGroups[0].id).trim(),
+          juz: Math.max(1, Number(s.juz) || 1),
+          tur: Math.max(1, Number(s.tur) || 1),
+          examDays: Math.min(3, Math.max(0, Number(s.examDays) || 0)),
+          examStart: s.examStart || "",
+          controlDate: s.controlDate || ""
+        }));
+
+      const res = await fetch((SCRIPT_URL || "").trim(), {
+        method: "POST",
+        body: JSON.stringify({
+          action: "saveStudents",
+          pin: currentPin,
+          groups: cleanGroups,
+          students: cleanStudents,
+          holidays: holidays
+        })
+      });
+      const data = await parseSafeJson(res);
+      if (!data.ok) throw new Error(data.error || "Kaydedilemedi.");
+
+      if (Array.isArray(data.groups) && data.groups.length) groups = data.groups;
+      students = data.students || cleanStudents;
+      holidays = Array.isArray(data.holidays) ? data.holidays : holidays;
+      monthlyHistory = Array.isArray(data.monthlyHistory) ? data.monthlyHistory : monthlyHistory;
+      syncGroups();
+      normalizeEntries();
+      renderGroupSelectionPages();
+      renderHolidayList();
+    }
+
+    document.getElementById("saveYoneticiBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("saveYoneticiBtn");
+      btn.disabled = true;
+      try {
+        const soz = mutiaraEditInput.value.trim() || "Kur'an kalbin nurudur; her gün bir yaprak bile olsa onunla diril.";
+        localStorage.setItem(STORAGE_KEYS.mutiara, soz);
+        mutiaraDisplay.textContent = `"${soz}"`;
+        await saveAllConfigAndStudents();
+        playAllahRaziOlsun();
+      } catch (err) {
+        showToast("Hata: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("addTalebeBtn").addEventListener("click", () => {
+      if (!selectedTalebeGroupId) return;
+      const newId = String(Date.now());
+      students.push({ id: newId, name: "", group: selectedTalebeGroupId, juz: 1, tur: 1, examDays: 0, examStart: "", controlDate: "" });
+      dailyEntries[newId] = { status: "Setor", juz: 1, tur: 1 };
+      renderTalebeDetailPage();
+      renderGroupSelectionPages();
+    });
+
+    document.getElementById("saveTalebeBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("saveTalebeBtn");
+      btn.disabled = true;
+      try {
+        await saveAllConfigAndStudents();
+        playAllahRaziOlsun();
+      } catch (err) {
+        showToast("Hata: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    datePicker.addEventListener("change", async () => {
+      if (!datePicker.value) return;
+      try {
+        await loadData(datePicker.value);
+        if (selectedGunlukGroupId) renderGunlukDetailPage();
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    document.getElementById("saveGunlukBtn").addEventListener("click", async () => {
+      if (!selectedGunlukGroupId) return;
+      const btn = document.getElementById("saveGunlukBtn");
+      btn.disabled = true;
+      try {
+        const list = getStudentsByGroup(selectedGunlukGroupId);
+        const records = list.map((st) => {
+          const entry = dailyEntries[st.id] || { status: "Setor" };
+          return {
+            id: st.id,
+            name: st.name,
+            status: entry.status,
+            juz: Math.max(1, Number(st.juz) || 1),
+            tur: Math.max(1, Number(st.tur) || 1)
+          };
+        });
+
+        const res = await fetch((SCRIPT_URL || "").trim(), {
+          method: "POST",
+          body: JSON.stringify({
+            action: "saveAttendance",
+            pin: currentPin,
+            date: currentDate,
+            groupId: selectedGunlukGroupId,
+            records
+          })
+        });
+        const data = await parseSafeJson(res);
+        if (!data.ok) throw new Error(data.error || "Kaydedilemedi.");
+
+        await loadData(currentDate);
+        renderGunlukDetailPage();
+        playAllahRaziOlsun();
+      } catch (err) {
+        showToast("Hata: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("waGunlukBtn").addEventListener("click", async () => {
+      if (!selectedGunlukGroupId) return;
+      const msg = buildWhatsAppMessage();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(msg);
+      } catch (_) {}
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+
+    pinSubmitBtn.addEventListener("click", async () => {
+      const entered = pinInput.value.trim();
+      pinError.classList.add("hidden");
+      if (!entered) {
+        pinError.textContent = "Lütfen PIN kodunu girin.";
+        pinError.classList.remove("hidden");
+        pinCard.classList.remove("anim-shake");
+        void pinCard.offsetWidth;
+        pinCard.classList.add("anim-shake");
+        return;
+      }
+
+      pinSubmitBtn.disabled = true;
+      pinSubmitBtn.innerHTML = `<span class="spinner"></span> Giriş...`;
+      try {
+        currentPin = entered;
+        await loadData(getTodayISO());
+        sessionStorage.setItem("farukiye_pin", currentPin);
+        pinScreen.classList.add("hidden");
+        appScreen.classList.remove("hidden");
+        navigateTo(pageHome);
+      } catch (err) {
+        pinError.textContent = err.message || "Hatalı PIN kodu!";
+        pinError.classList.remove("hidden");
+        pinCard.classList.remove("anim-shake");
+        void pinCard.offsetWidth;
+        pinCard.classList.add("anim-shake");
+      } finally {
+        pinSubmitBtn.disabled = false;
+        pinSubmitBtn.innerHTML = `Giriş Yap`;
+      }
+    });
+
+    pinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") pinSubmitBtn.click();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      currentPin = "";
+      yoneticiUnlocked = false;
+      sessionStorage.removeItem("farukiye_pin");
+      pinInput.value = "";
+      appScreen.classList.add("hidden");
+      pinScreen.classList.remove("hidden");
+    });
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      loadMutiaraAndDesign();
+      const savedPin = sessionStorage.getItem("farukiye_pin");
+      const cleanUrl = (SCRIPT_URL || "").trim();
+      if (savedPin && cleanUrl && !cleanUrl.startsWith("BURAYA_")) {
+        currentPin = savedPin;
+        try {
+          await loadData(getTodayISO());
+          pinScreen.classList.add("hidden");
+          appScreen.classList.remove("hidden");
+          navigateTo(pageHome);
+        } catch (_) {
+          sessionStorage.removeItem("farukiye_pin");
+        }
+      }
+    });
   </script>
 </body>
 </html>
