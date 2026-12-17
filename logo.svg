@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320">
+  <g transform="translate(108, 36) scale(1.2)">
+    
+        <defs>
+          <linearGradient id="lsLI" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2563EB"/>
+            <stop offset="100%" stop-color="#1540A8"/>
+          </linearGradient>
+          <linearGradient id="lsLO" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#3B82F6"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#113288"/>
+          </linearGradient>
+          <linearGradient id="lsRI" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#06C2DC"/>
+            <stop offset="100%" stop-color="#0284A8"/>
+          </linearGradient>
+          <linearGradient id="lsRO" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#22D3EE"/>
+            <stop offset="55%" stop-color="#00A6C8"/>
+            <stop offset="100%" stop-color="#007A9E"/>
+          </linearGradient>
+        </defs>
+      <polygon points="48,14 113,56 113,184 48,136" fill="url(#lsLI)"/>
+      <polygon points="14,34 34,47 34,143 102,193 86,193 14,152" fill="url(#lsLO)"/>
+      <polygon points="192,14 127,56 127,184 192,136" fill="url(#lsRI)"/>
+      <polygon points="226,34 206,47 206,143 138,193 154,193 226,152" fill="url(#lsRO)"/>
+    
+  </g>
+  <text x="432" y="178" font-family="'Plus Jakarta Sans', 'Century Gothic', 'Avant Garde', Arial, sans-serif" font-size="148" font-weight="800" fill="#D92027" letter-spacing="8">DAIMI</text>
+  <text x="436" y="258" font-family="'Plus Jakarta Sans', 'Century Gothic', 'Avant Garde', Arial, sans-serif" font-size="68" font-weight="700" fill="#0B132B" letter-spacing="6.5">JHENAIDAH</text>
+</svg>

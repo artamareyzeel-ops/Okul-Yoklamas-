@@ -4,7 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Jhenaidah Farukiye Smart Madrasha</title>
-  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- PWA, Favicon & Site Share Image (Concept 02 — Daimi Jhenaidah) -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b132b">
+  <meta name="description" content="Daimi Jhenaidah — Jhenaidah Farukiye Smart Madrasha Academic Management, Attendance, Homework & Programs Portal">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Daimi Jhenaidah">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Daimi Jhenaidah — Jhenaidah Farukiye Smart Madrasha">
+  <meta property="og:description" content="Academic Management, Attendance, Homework & Programs Portal">
+  <meta property="og:image" content="og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Daimi Jhenaidah — Jhenaidah Farukiye Smart Madrasha">
+  <meta name="twitter:description" content="Academic Management, Attendance, Homework & Programs Portal">
+  <meta name="twitter:image" content="og-image.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -48,108 +71,73 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
-    .brand img, .brand-placeholder {
-      width: 44px; height: 44px; border-radius: 12px; object-fit: cover;
-      border: 1.5px solid var(--gold-500);
-      flex-shrink: 0;
-    }
-    .brand-placeholder {
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; min-width: 0; }
+    .brand-slot {
+      width: 44px; height: 44px; border-radius: 12px; overflow: hidden;
+      border: 1.5px solid var(--gold-500); flex-shrink: 0;
       background: linear-gradient(135deg, var(--navy-700), var(--navy-900));
       display: flex; align-items: center; justify-content: center; font-size: 20px;
     }
+    .brand-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand h1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.12rem;
-      font-weight: 700;
-      line-height: 1.2;
-      color: #ffffff;
+      font-size: 1.1rem; font-weight: 700; line-height: 1.2; color: #ffffff;
     }
-    .brand p { font-size: 0.74rem; color: #94a3b8; margin-top: 2px; }
+    .brand p { font-size: 0.73rem; color: #94a3b8; margin-top: 2px; }
 
-    .admin-btn {
+    .header-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .hdr-btn {
       background: rgba(255, 255, 255, 0.08);
       color: var(--gold-100);
       border: 1px solid rgba(212, 175, 55, 0.45);
-      padding: 7px 13px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-      white-space: nowrap;
+      padding: 7px 12px; border-radius: 10px;
+      font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: 0.2s; white-space: nowrap;
     }
-    .admin-btn:hover { background: var(--gold-500); color: var(--navy-950); }
+    .hdr-btn:hover { background: var(--gold-500); color: var(--navy-950); }
+    .hdr-btn.install-btn { background: linear-gradient(135deg, var(--gold-400), var(--gold-500)); color: var(--navy-950); border: none; font-weight: 700; }
 
     .nav-wrap {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      background: var(--surface); border-bottom: 1px solid var(--border);
       position: sticky; top: 0; z-index: 15;
     }
     .nav-tabs {
-      max-width: 900px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: center;
-      padding: 8px 16px;
+      max-width: 900px; margin: 0 auto; display: flex; justify-content: center; padding: 8px 16px;
     }
     .tab-btn {
-      padding: 8px 28px;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 10px;
-      background: var(--navy-900);
-      color: var(--surface);
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: 0.2s;
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 8px 28px; border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 10px;
+      background: var(--navy-900); color: var(--surface); font-weight: 600; font-size: 0.88rem;
+      cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 7px;
       box-shadow: 0 4px 12px rgba(11, 19, 43, 0.16);
     }
     .tab-btn:hover { background: var(--navy-800); }
 
     main {
-      max-width: 900px;
-      width: 100%;
-      margin: 20px auto;
-      padding: 0 16px 40px;
-      flex: 1;
+      max-width: 900px; width: 100%; margin: 20px auto; padding: 0 16px 40px; flex: 1;
     }
 
     #notice-banner {
       display: none;
       background: linear-gradient(135deg, #fffbeb, #fef3c7);
-      border: 1.5px solid var(--gold-500);
-      border-left: 5px solid var(--gold-500);
-      color: var(--navy-900);
-      padding: 12px 16px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      border: 1.5px solid var(--gold-500); border-left: 5px solid var(--gold-500);
+      color: var(--navy-900); padding: 12px 16px; border-radius: 14px;
+      margin-bottom: 16px; font-size: 0.88rem; font-weight: 600;
       box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
       animation: fadeUpSpring 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .hero-card {
-      position: relative;
-      border-radius: 22px;
-      overflow: hidden;
-      background-color: var(--navy-950);
-      background-size: cover;
-      background-position: center;
-      color: var(--surface);
-      padding: 36px 26px;
+      position: relative; border-radius: 22px; overflow: hidden;
+      background-color: var(--navy-950); background-size: cover; background-position: center;
+      color: var(--surface); padding: 36px 26px;
       box-shadow: 0 16px 36px rgba(6, 11, 25, 0.18);
       border: 1px solid rgba(212, 175, 55, 0.35);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       animation: fadeUpSpring 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .hero-overlay {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background:
         radial-gradient(circle at 88% 18%, rgba(212, 175, 55, 0.2) 0%, transparent 45%),
         linear-gradient(135deg, rgba(6, 11, 25, 0.9) 0%, rgba(22, 33, 62, 0.82) 100%);
@@ -157,255 +145,186 @@
     }
     .hero-content { position: relative; z-index: 2; }
     .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      color: var(--gold-100);
-      padding: 5px 13px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      margin-bottom: 16px;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-100); padding: 5px 13px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 600; margin-bottom: 16px;
     }
     .live-dot {
       width: 7px; height: 7px; border-radius: 50%;
-      background: var(--gold-400);
-      box-shadow: 0 0 8px var(--gold-400);
+      background: var(--gold-400); box-shadow: 0 0 8px var(--gold-400);
     }
     .hero-content h2 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.9rem;
-      font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 22px;
-      color: #ffffff;
+      font-size: 1.9rem; font-weight: 700; line-height: 1.25; margin-bottom: 22px; color: #ffffff;
     }
-    .hero-actions {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-    }
+    .hero-actions { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
     .btn-hero-gold {
-      position: relative;
-      overflow: hidden;
+      position: relative; overflow: hidden;
       background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
-      color: var(--navy-950);
-      border: none;
-      padding: 13px 14px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: 0.2s;
-      box-shadow: 0 6px 16px rgba(212, 175, 55, 0.28);
-      text-align: center;
+      color: var(--navy-950); border: none; padding: 13px 12px; border-radius: 12px;
+      font-weight: 700; font-size: 0.86rem; cursor: pointer; transition: 0.2s;
+      box-shadow: 0 6px 16px rgba(212, 175, 55, 0.28); text-align: center;
     }
-    .btn-hero-gold::after {
+    .btn-hero-gold::after, .btn-hero-emerald::after {
       content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%;
-      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.55), transparent);
-      transform: skewX(-25deg);
-      animation: shimmerSweep 4s ease-in-out infinite;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.45), transparent);
+      transform: skewX(-25deg); animation: shimmerSweep 4s ease-in-out infinite;
     }
-    .btn-hero-gold:hover { transform: translateY(-2px); }
+    .btn-hero-gold:hover, .btn-hero-emerald:hover, .btn-hero-glass:hover { transform: translateY(-2px); }
     .btn-hero-emerald {
-   position: relative;
-   overflow: hidden;
-   background: linear-gradient(135deg, #10b981, #047857);
-   color: #ffffff;
-   border: 1px solid rgba(212, 175, 55, 0.55);
-   padding: 13px 14px;
-   border-radius: 12px;
-   font-weight: 700;
-   font-size: 0.88rem;
-   cursor: pointer;
-   transition: 0.2s;
-   box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28);
-   text-align: center;
- }
- .btn-hero-emerald::after {
-   content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%;
-   background: linear-gradient(120deg, transparent, rgba(255,255,255,0.45), transparent);
-   transform: skewX(-25deg);
-   animation: shimmerSweep 4s ease-in-out infinite;
- }
- .btn-hero-emerald:hover { transform: translateY(-2px); }
-    .btn-hero-glass {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 13px 14px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: 0.2s;
-      backdrop-filter: blur(8px);
-      text-align: center;
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #10b981, #047857); color: #ffffff;
+      border: 1px solid rgba(212, 175, 55, 0.55); padding: 13px 12px; border-radius: 12px;
+      font-weight: 700; font-size: 0.86rem; cursor: pointer; transition: 0.2s;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28); text-align: center;
     }
-    .btn-hero-glass:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-2px); }
+    .btn-hero-glass {
+      background: rgba(255, 255, 255, 0.1); color: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.28); padding: 13px 12px; border-radius: 12px;
+      font-weight: 600; font-size: 0.86rem; cursor: pointer; transition: 0.2s;
+      backdrop-filter: blur(8px); text-align: center;
+    }
 
+    /* LIVE TODAY'S ATTENDANCE ALERT PANEL */
+    #live-alert-card {
+      display: none; background: var(--surface); border-radius: 20px;
+      border: 1px solid var(--border); border-top: 4px solid #dc2626;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      margin-bottom: 20px; overflow: hidden;
+      animation: fadeUpSpring 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .alert-head {
+      background: linear-gradient(135deg, var(--navy-950), var(--navy-900));
+      color: #fff; padding: 14px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .alert-title-wrap { display: flex; align-items: center; gap: 8px; }
+    .pulse-red {
+      width: 9px; height: 9px; border-radius: 50%; background: #ef4444;
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+      animation: pulseRed 1.8s infinite;
+    }
+    @keyframes pulseRed {
+      0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(239,68,68,0); }
+      100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+    }
+    .alert-title { font-size: 0.88rem; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: var(--gold-100); }
+    .alert-date { font-size: 0.74rem; color: #94a3b8; }
+    .alert-controls { display: flex; gap: 6px; align-items: center; }
+    .alert-select {
+      padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(212,175,55,0.45);
+      background: rgba(255,255,255,0.1); color: #fff; font-size: 0.76rem; font-weight: 600;
+    }
+    .alert-select option { color: #0f172a; background: #fff; }
+    .alert-mini-btn {
+      padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.08); color: #fff; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+    .alert-body { padding: 14px 18px; }
+    .alert-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .atab {
+      padding: 9px 10px; border-radius: 11px; border: 1.5px solid #e2e8f0;
+      background: #f8fafc; color: #475569; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .atab.active-no { background: #fef2f2; color: #dc2626; border-color: #fca5a5; }
+    .atab.active-unrec { background: #fffbeb; color: #b45309; border-color: #fcd34d; }
+    .alert-group { margin-bottom: 12px; }
+    .alert-group:last-child { margin-bottom: 0; }
+    .alert-cls-hdr {
+      font-size: 0.78rem; font-weight: 700; color: var(--navy-900);
+      background: #f1f5f9; padding: 5px 10px; border-radius: 8px;
+      margin-bottom: 6px; display: inline-block;
+    }
+    .alert-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 7px 4px; border-bottom: 1px solid #f1f5f9; font-size: 0.84rem;
+    }
+    .alert-row:last-child { border-bottom: none; }
+    .alert-st-name { font-weight: 700; color: #0f172a; }
+    .alert-subjs {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 7px;
+      text-align: right; max-width: 55%;
+    }
+    .subjs-no { background: #fef2f2; color: #dc2626; }
+    .subjs-unrec { background: #fffbeb; color: #b45309; }
+    .alert-empty { text-align: center; padding: 14px; color: #15803d; font-size: 0.84rem; font-weight: 700; }
+
+    /* QUOTE CARD */
     .quote-card {
-      background: var(--surface);
-      border-radius: 20px;
-      padding: 28px 24px 22px;
-      text-align: center;
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--gold-500);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
-      position: relative;
+      background: var(--surface); border-radius: 20px; padding: 28px 24px 22px;
+      text-align: center; border: 1px solid var(--border); border-top: 4px solid var(--gold-500);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05); position: relative;
       animation: fadeUpSpring 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
     }
     .quote-mark {
-      display: inline-block;
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 3rem;
-      line-height: 0.6;
-      color: var(--gold-500);
-      opacity: 0.45;
-      margin-bottom: 10px;
-      animation: pulseGlow 3.2s ease-in-out infinite;
+      display: inline-block; font-family: 'Playfair Display', Georgia, serif;
+      font-size: 3rem; line-height: 0.6; color: var(--gold-500); opacity: 0.45;
+      margin-bottom: 10px; animation: pulseGlow 3.2s ease-in-out infinite;
     }
     .quote-text {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-size: 1.25rem;
-      font-weight: 500;
-      color: var(--navy-900);
-      line-height: 1.65;
-      max-width: 680px;
-      margin: 0 auto 14px;
-      transition: all 0.3s ease;
+      font-family: 'Playfair Display', Georgia, serif; font-style: italic;
+      font-size: 1.22rem; font-weight: 500; color: var(--navy-900);
+      line-height: 1.65; max-width: 680px; margin: 0 auto 14px; transition: all 0.3s ease;
     }
     .quote-author {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      transition: all 0.3s ease;
+      font-size: 0.82rem; font-weight: 700; color: var(--text-muted);
+      letter-spacing: 0.6px; text-transform: uppercase; transition: all 0.3s ease;
     }
     .quote-fade { opacity: 0 !important; transform: translateY(8px); }
-    .quote-nav {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 16px;
-    }
+    .quote-nav { display: none; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; }
     .quote-nav-btn {
-      background: #f1f5f9;
-      color: var(--navy-900);
-      border: 1px solid var(--border);
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
-      transition: 0.2s;
+      background: #f1f5f9; color: var(--navy-900); border: 1px solid var(--border);
+      width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: 0.2s;
     }
     .quote-nav-btn:hover { background: var(--navy-900); color: var(--gold-100); border-color: var(--gold-500); }
     .quote-counter { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
 
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
+    /* LIST SECTION */
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
     .section-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--navy-900);
-      padding-left: 12px;
-      border-left: 4px solid var(--gold-500);
+      font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; font-weight: 700;
+      color: var(--navy-900); padding-left: 12px; border-left: 4px solid var(--gold-500);
     }
     .section-back-btn {
-      background: var(--navy-900);
-      color: var(--gold-100);
-      border: 1.5px solid var(--gold-500);
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.84rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 10px rgba(11, 19, 43, 0.12);
+      background: var(--navy-900); color: var(--gold-100); border: 1.5px solid var(--gold-500);
+      padding: 7px 14px; border-radius: 10px; font-weight: 600; font-size: 0.84rem;
+      cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
     }
     .section-back-btn:hover { background: var(--gold-500); color: var(--navy-950); }
 
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-      gap: 14px;
-    }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 14px; }
     .card {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 20px 14px;
-      text-align: center;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: 0.2s;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-      opacity: 0;
-      animation: fadeUpSpring 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      background: var(--surface); border-radius: 16px; padding: 20px 14px; text-align: center;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05); border: 1px solid var(--border);
+      cursor: pointer; transition: 0.2s; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px;
+      opacity: 0; animation: fadeUpSpring 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(11, 19, 43, 0.1);
-      border-color: var(--gold-500);
-    }
-    .card:active { transform: scale(0.96); }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(11, 19, 43, 0.1); border-color: var(--gold-500); }
     .card-icon {
       width: 52px; height: 52px; border-radius: 14px;
-      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
-      color: var(--gold-100);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 22px; font-weight: 700; overflow: hidden;
-      transition: 0.25s ease;
-    }
-    .card:hover .card-icon {
-      transform: scale(1.08) rotate(-3deg);
-      box-shadow: 0 8px 18px rgba(212, 175, 55, 0.35);
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700)); color: var(--gold-100);
+      display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; overflow: hidden;
     }
     .card-icon img { width: 100%; height: 100%; object-fit: cover; }
     .card-title { font-weight: 700; font-size: 0.98rem; color: var(--navy-900); }
     .card-sub { font-size: 0.76rem; color: var(--text-muted); }
 
+    /* VIEWER */
     #app-viewer {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: var(--surface);
-      z-index: 100;
-      flex-direction: column;
+      display: none; position: fixed; inset: 0; background: var(--surface); z-index: 100; flex-direction: column;
     }
     .viewer-bar {
-      background: var(--navy-950);
-      color: var(--surface);
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      background: var(--navy-950); color: var(--surface); padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between;
       border-bottom: 2px solid var(--gold-500);
     }
     .back-btn {
-      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
-      color: var(--navy-950);
-      border: none;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500)); color: var(--navy-950);
+      border: none; padding: 7px 14px; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
     }
     #viewer-title { font-weight: 600; font-size: 0.92rem; }
     .viewer-body { position: relative; flex: 1; display: flex; width: 100%; }
@@ -416,57 +335,47 @@
     }
     .gold-spinner {
       width: 48px; height: 48px; border-radius: 50%;
-      border: 4px solid rgba(11, 19, 43, 0.12);
-      border-top-color: var(--gold-500);
-      border-right-color: var(--navy-900);
+      border: 4px solid rgba(11, 19, 43, 0.12); border-top-color: var(--gold-500); border-right-color: var(--navy-900);
       animation: spinGold 0.85s linear infinite;
     }
-    .loader-text { font-size: 0.85rem; font-weight: 700; color: var(--navy-900); letter-spacing: 0.4px; }
+    .loader-text { font-size: 0.85rem; font-weight: 700; color: var(--navy-900); }
     #app-iframe { width: 100%; flex: 1; border: none; }
 
+    /* MODALS & 4-DIGIT OTP PIN */
     .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(6, 11, 25, 0.75);
-      backdrop-filter: blur(4px);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      display: none; position: fixed; inset: 0; background: rgba(6, 11, 25, 0.75);
+      backdrop-filter: blur(4px); z-index: 200; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-box {
-      background: var(--surface);
-      width: 100%;
-      max-width: 560px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
-      animation: modalPop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      background: var(--surface); width: 100%; max-width: 560px; max-height: 90vh;
+      overflow-y: auto; border-radius: 20px; padding: 24px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3); animation: modalPop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .modal-header {
       display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
     }
     .modal-header h2 { font-size: 1.08rem; color: var(--navy-900); }
     .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
+
+    .otp-row { display: flex; justify-content: center; gap: 10px; margin: 18px 0 10px; }
+    .otp-digit {
+      width: 54px; height: 60px; border-radius: 14px; border: 2px solid #cbd5e1;
+      text-align: center; font-size: 1.55rem; font-weight: 700; color: var(--navy-950);
+      outline: none; transition: 0.2s;
+    }
+    .otp-digit:focus { border-color: var(--gold-500); box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.22); }
+    .otp-error { color: #dc2626; font-size: 0.8rem; font-weight: 700; min-height: 20px; margin-bottom: 8px; }
+    .shake-box { animation: shakeError 0.35s ease; }
 
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--navy-800); margin-bottom: 4px; }
     .form-group input, .form-group textarea {
       width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem;
     }
-    .shake-box { animation: shakeError 0.35s ease; border-color: #dc2626 !important; }
-
     .edit-item-row {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 10px;
-      display: flex; flex-direction: column; gap: 6px;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px;
     }
     .edit-item-top { display: flex; gap: 6px; align-items: center; }
     .edit-item-top input { flex: 1; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.84rem; }
@@ -481,9 +390,8 @@
       padding: 11px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 8px;
     }
     .btn-gold {
-      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
-      color: var(--navy-950); border: none;
-      padding: 11px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 8px;
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500)); color: var(--navy-950);
+      border: none; padding: 11px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 8px;
     }
     .hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; line-height: 1.45; }
     footer {
@@ -496,51 +404,32 @@
       70% { opacity: 1; transform: translateY(-3px) scale(1.01); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    @keyframes shimmerSweep {
-      0% { left: -120%; }
-      40%, 100% { left: 150%; }
-    }
+    @keyframes shimmerSweep { 0% { left: -120%; } 40%, 100% { left: 150%; } }
     @keyframes floatDust {
       0% { transform: translateY(0) scale(0.6); opacity: 0; }
       25% { opacity: 0.85; }
       80% { opacity: 0.4; }
       100% { transform: translateY(-160px) translateX(18px) scale(1.1); opacity: 0; }
     }
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); opacity: 0.45; }
-      50% { transform: scale(1.08); opacity: 0.85; }
-    }
-    @keyframes modalPop {
-      0% { opacity: 0; transform: scale(0.88) translateY(15px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    @keyframes shakeError {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-8px); }
-      40%, 80% { transform: translateX(8px); }
-    }
-    @keyframes spinGold {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    .gold-particles {
-      position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1;
-    }
+    @keyframes pulseGlow { 0%, 100% { transform: scale(1); opacity: 0.45; } 50% { transform: scale(1.08); opacity: 0.85; } }
+    @keyframes modalPop { 0% { opacity: 0; transform: scale(0.88) translateY(15px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes shakeError { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+    @keyframes spinGold { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    .gold-particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
     .gold-dot {
       position: absolute; bottom: -12px; border-radius: 50%;
       background: radial-gradient(circle, #fff6d1 0%, #d4af37 65%, transparent 100%);
-      box-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
-      animation: floatDust linear infinite;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.8); animation: floatDust linear infinite;
     }
 
-    @media (max-width: 720px) {
-      .hero-actions { grid-template-columns: repeat(2, 1fr); }
-    }
+    @media (max-width: 720px) { .hero-actions { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 520px) {
       .hero-card { padding: 26px 20px; }
       .hero-content h2 { font-size: 1.55rem; }
       .hero-actions { grid-template-columns: 1fr; }
-      .quote-text { font-size: 1.1rem; }
+      .quote-text { font-size: 1.08rem; }
+      .brand h1 { font-size: 0.96rem; }
     }
   </style>
 </head>
@@ -549,13 +438,16 @@
   <header>
     <div class="header-inner">
       <div class="brand" onclick="switchTab('home')">
-        <div id="logo-container" class="brand-placeholder">🎓</div>
+        <div id="logo-slot" class="brand-slot">🎓</div>
         <div>
           <h1 id="site-title">Jhenaidah Farukiye Smart Madrasha</h1>
-          <p id="site-subtitle">Academic Management & Attendance Portal</p>
+          <p id="site-subtitle">Academic Management &amp; Attendance Portal</p>
         </div>
       </div>
-      <button class="admin-btn" onclick="openPinModal('settings')">⚙️ Admin</button>
+      <div class="header-actions">
+        <button id="installAppBtn" class="hdr-btn install-btn" style="display:none;" onclick="triggerInstallApp()">📲 Install App</button>
+        <button class="hdr-btn" onclick="requestAdminAccess('settings')">⚙️ Admin</button>
+      </div>
     </div>
   </header>
 
@@ -578,14 +470,42 @@
             <span class="live-dot"></span>
             <span id="live-clock">Loading date...</span>
           </div>
+          <img src="logo-dark.png" alt="Daimi Jhenaidah" style="height:46px; width:auto; display:block; margin-bottom:10px; object-fit:contain;" onerror="this.style.display='none'">
           <h2 id="hero-title">Welcome to Jhenaidah Farukiye</h2>
           <div class="hero-actions">
-         <button class="btn-hero-gold" onclick="switchTab('attendance')">📋 Take Attendance</button>
-         <button class="btn-hero-glass" onclick="switchTab('programs')">📚 Explore Programs</button>
-         <button class="btn-hero-glass" onclick="openViewer('Homework Monitor', SCRIPT_URL + '?page=homework')">📝 Homework</button>
-         <button class="btn-hero-emerald" onclick="openViewer('Daily Attendance', SCRIPT_URL + '?page=daily')">🌙 Daily Attendance</button>
-         <button class="btn-hero-glass" onclick="openPinModal('dashboard')">🔒 Admin Dashboard</button>
-       </div>
+            <button class="btn-hero-gold" onclick="switchTab('attendance')">📋 Take Attendance</button>
+            <button class="btn-hero-glass" onclick="openViewer('Academic Programs', SCRIPT_URL + '?page=programs')">📚 Explore Programs</button>
+            <button class="btn-hero-glass" onclick="openHomeworkModule()">📝 Homework</button>
+            <button class="btn-hero-emerald" onclick="openViewer('Daily Attendance', SCRIPT_URL + '?page=daily')">🌙 Daily Attendance</button>
+            <button class="btn-hero-glass" onclick="requestAdminAccess('dashboard')">🔒 Admin Dashboard</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE TODAY'S ATTENDANCE ALERT (AUTO-HIDDEN IF NO ATTENDANCE TODAY) -->
+      <div id="live-alert-card">
+        <div class="alert-head">
+          <div class="alert-title-wrap">
+            <span class="pulse-red"></span>
+            <div>
+              <div class="alert-title">Live Today's Attendance Alert</div>
+              <div class="alert-date" id="alert-date-label">Today</div>
+            </div>
+          </div>
+          <div class="alert-controls">
+            <select id="alert-class-filter" class="alert-select" onchange="renderLiveAlert()">
+              <option value="ALL">All Classes</option>
+            </select>
+            <button class="alert-mini-btn" onclick="loadLiveAlert()">🔄</button>
+            <button class="alert-mini-btn" id="alertToggleBtn" onclick="toggleAlertBody()">Hide</button>
+          </div>
+        </div>
+        <div class="alert-body" id="alert-body">
+          <div class="alert-tabs">
+            <button class="atab active-no" id="atab-no" onclick="setAlertTab('no')">❌ Absent / NO (0)</button>
+            <button class="atab" id="atab-unrec" onclick="setAlertTab('unrec')">⏳ Not Recorded (0)</button>
+          </div>
+          <div id="alert-list"></div>
         </div>
       </div>
 
@@ -612,6 +532,7 @@
 
   <footer>&copy; 2026 Jhenaidah Farukiye Smart Madrasha &bull; All Rights Reserved</footer>
 
+  <!-- MODULE VIEWER -->
   <div id="app-viewer">
     <div class="viewer-bar">
       <button class="back-btn" onclick="closeViewer()">← Back</button>
@@ -627,20 +548,46 @@
     </div>
   </div>
 
+  <!-- 4-DIGIT OTP ADMIN PIN MODAL (SERVER-VERIFIED VIA APPS SCRIPT) -->
   <div class="modal-overlay" id="pin-modal">
-    <div class="modal-box" style="max-width: 350px; text-align: center;">
+    <div class="modal-box" style="max-width: 370px; text-align: center; border-top: 4px solid var(--gold-500);">
       <div class="modal-header">
-        <h2>🔒 Administrator Access</h2>
+        <h2>🛡️ Administrator Access</h2>
         <button class="close-btn" onclick="closeModal('pin-modal')">&times;</button>
       </div>
-      <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px;">Enter Admin PIN to continue:</p>
-      <div class="form-group">
-        <input type="password" id="pin-input" placeholder="Enter PIN" style="text-align: center; font-size: 1.2rem; letter-spacing: 4px;">
+      <p style="font-size: 0.84rem; color: var(--text-muted);">Enter the 4-digit Admin PIN (validated securely on server):</p>
+      <div class="otp-row" id="portalOtpRow">
+        <input class="otp-digit" type="password" inputmode="numeric" maxlength="1">
+        <input class="otp-digit" type="password" inputmode="numeric" maxlength="1">
+        <input class="otp-digit" type="password" inputmode="numeric" maxlength="1">
+        <input class="otp-digit" type="password" inputmode="numeric" maxlength="1">
       </div>
-      <button class="btn-primary" onclick="verifyPin()">Unlock</button>
+      <div class="otp-error" id="pin-error"></div>
+      <button class="btn-primary" id="btnVerifyPin" onclick="verifyPin()">Unlock Admin Session</button>
     </div>
   </div>
 
+  <!-- iOS / MANUAL INSTALL GUIDE MODAL -->
+  <div class="modal-overlay" id="ios-install-modal">
+    <div class="modal-box" style="max-width: 390px; text-align: center;">
+      <div class="modal-header">
+        <h2>📲 Add to Home Screen</h2>
+        <button class="close-btn" onclick="closeModal('ios-install-modal')">&times;</button>
+      </div>
+      <p style="font-size: 0.86rem; color: var(--text-muted); line-height: 1.6; text-align: left; margin-bottom: 14px;">
+        Install <b>Jhenaidah Smart Madrasha</b> directly on your phone for instant one-tap access:<br><br>
+        <b>iPhone / iPad (Safari):</b><br>
+        1. Tap the <b>Share</b> button (square with arrow) at the bottom.<br>
+        2. Scroll down and tap <b>Add to Home Screen</b>.<br>
+        3. Tap <b>Add</b>.<br><br>
+        <b>Android (Chrome):</b><br>
+        Tap the browser menu (<b>⋮</b>) and select <b>Install App</b> or <b>Add to Home screen</b>.
+      </p>
+      <button class="btn-gold" onclick="closeModal('ios-install-modal')">Got It</button>
+    </div>
+  </div>
+
+  <!-- ADMIN PORTAL SETTINGS MODAL -->
   <div class="modal-overlay" id="admin-modal">
     <div class="modal-box">
       <div class="modal-header">
@@ -653,8 +600,8 @@
         <input type="text" id="edit-title">
       </div>
       <div class="form-group">
-        <label>Logo Image URL (e.g., logo.png)</label>
-        <input type="text" id="edit-logo" placeholder="logo.png">
+        <label>Logo Image URL (Leave blank for default crest)</label>
+        <input type="text" id="edit-logo" placeholder="e.g., icon-192.png, favicon.svg, or logo-dark.png">
       </div>
       <div class="form-group">
         <label>Banner Welcome Title</label>
@@ -667,24 +614,17 @@
 
       <hr style="margin: 14px 0; border: none; border-top: 1px solid #e2e8f0;">
       <label style="font-size: 0.84rem; font-weight: 700; color: var(--navy-900); display:block; margin-bottom:8px;">
-        Inspirational Quotes / Kata-Kata Mutiara (▲ / ▼)
+        Inspirational Quotes (▲ / ▼)
       </label>
       <div id="edit-quotes-list"></div>
       <button class="mini-btn" onclick="addQuote()" style="margin-bottom: 14px;">+ Add Quote</button>
 
       <hr style="margin: 14px 0; border: none; border-top: 1px solid #e2e8f0;">
       <label style="font-size: 0.84rem; font-weight: 700; color: var(--navy-900); display:block; margin-bottom:8px;">
-        Attendance Items (▲ / ▼)
+        Attendance Classes (▲ / ▼)
       </label>
       <div id="edit-attendance-list"></div>
-      <button class="mini-btn" onclick="addItem('attendance')" style="margin-bottom: 14px;">+ Add Attendance</button>
-
-      <hr style="margin: 14px 0; border: none; border-top: 1px solid #e2e8f0;">
-      <label style="font-size: 0.84rem; font-weight: 700; color: var(--navy-900); display:block; margin-bottom:8px;">
-        Programs Items (▲ / ▼)
-      </label>
-      <div id="edit-programs-list"></div>
-      <button class="mini-btn" onclick="addItem('programs')" style="margin-bottom: 14px;">+ Add Program</button>
+      <button class="mini-btn" onclick="addItem('attendance')" style="margin-bottom: 14px;">+ Add Class</button>
 
       <hr style="margin: 14px 0; border: none; border-top: 1px solid #e2e8f0;">
       <label style="font-size: 0.84rem; font-weight: 700; color: var(--navy-900); display:block; margin-bottom:8px;">
@@ -695,19 +635,67 @@
 
       <button class="btn-primary" onclick="saveAdminChanges()">Save Changes (Preview on This Device)</button>
       <button class="btn-gold" onclick="copyConfigForGithub()">📋 Copy Config for GitHub (Permanent for All Users)</button>
-      <p class="hint">Tip: Click "Copy Config for GitHub" and replace the <b>DEFAULT_CONFIG</b> block inside your GitHub <code>index.html</code> so all users see the update.</p>
+      <p class="hint">Tip: Click "Copy Config for GitHub" and replace the <b>DEFAULT_CONFIG</b> block inside your GitHub <code>index.html</code> so all users receive the update.</p>
     </div>
   </div>
 
   <script>
-    // ============================================================
-    // 1. GANTI LINK EXEC, LINK GOOGLE SHEET, & PIN ADMIN DI SINI
-    // ============================================================
+    // =====================================================================
+    // PORTAL ENDPOINTS (NO ADMIN PIN STORED HERE — VERIFIED IN APPS SCRIPT)
+    // =====================================================================
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyD6IHl7kbXa4zoeh95Vwm0JOZ1TILhi9ItOw57oTFbp7weZFqhdXJSeSPyHOSajcEDWw/exec";
     const SHEET_URL  = "https://docs.google.com/spreadsheets/d/1SBCD_s6-Aeol2XM9XkX3GCUW_aHH6nLFsn1wBiWimJ4/edit?usp=sharing";
-    const ADMIN_PIN  = "1888"; // Ganti dengan PIN rahasia admin Anda
 
     let latestSheetUrl = SHEET_URL;
+    let adminToken = sessionStorage.getItem("jsaf_admin_token") || "";
+    let liveAlertData = null;
+    let activeAlertTab = "no";
+    let alertCollapsed = false;
+    let deferredInstallPrompt = null;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    // ---------------- PWA REGISTRATION & INSTALL BUTTON ----------------
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (!isStandalone) {
+        document.getElementById("installAppBtn").style.display = "inline-block";
+      }
+    });
+
+    if (isIOS && !isStandalone) {
+      document.getElementById("installAppBtn").style.display = "inline-block";
+    }
+
+    function triggerInstallApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then((choice) => {
+          if (choice.outcome === "accepted") {
+            document.getElementById("installAppBtn").style.display = "none";
+          }
+          deferredInstallPrompt = null;
+        });
+      } else {
+        document.getElementById("ios-install-modal").style.display = "flex";
+      }
+    }
+
+    // ---------------- LIVE DATA FETCHES ----------------
     fetch(SCRIPT_URL + "?page=latestSheetUrl")
       .then(res => res.json())
       .then(data => { if (data && data.url) latestSheetUrl = data.url; })
@@ -723,10 +711,98 @@
       })
       .catch(() => {});
 
+    function loadLiveAlert() {
+      fetch(SCRIPT_URL + "?page=liveAlert")
+        .then(res => res.json())
+        .then(data => {
+          liveAlertData = data;
+          const card = document.getElementById("live-alert-card");
+          if (!data || !data.active) {
+            card.style.display = "none";
+            return;
+          }
+          const totalNo = (data.summary && data.summary.absentCount) || 0;
+          const totalUnrec = (data.summary && data.summary.unrecordedCount) || 0;
+
+          if (totalNo === 0 && totalUnrec === 0) {
+            card.style.display = "none";
+            return;
+          }
+
+          document.getElementById("alert-date-label").textContent = "Sheet: " + (data.sheetName || data.dateLabel || "Today");
+          document.getElementById("atab-no").textContent = "❌ Absent / NO (" + totalNo + ")";
+          document.getElementById("atab-unrec").textContent = "⏳ Not Recorded (" + totalUnrec + ")";
+
+          const sel = document.getElementById("alert-class-filter");
+          const prevVal = sel.value || "ALL";
+          sel.innerHTML = '<option value="ALL">All Classes</option>';
+          (data.classes || []).forEach(c => {
+            const opt = document.createElement("option");
+            opt.value = c.name;
+            opt.textContent = c.name;
+            sel.appendChild(opt);
+          });
+          sel.value = prevVal;
+
+          if (totalNo === 0 && totalUnrec > 0) activeAlertTab = "unrec";
+          updateAlertTabStyles();
+          renderLiveAlert();
+          card.style.display = "block";
+        })
+        .catch(() => {});
+    }
+
+    function setAlertTab(tab) {
+      activeAlertTab = tab;
+      updateAlertTabStyles();
+      renderLiveAlert();
+    }
+
+    function updateAlertTabStyles() {
+      const btnNo = document.getElementById("atab-no");
+      const btnUn = document.getElementById("atab-unrec");
+      btnNo.className = "atab" + (activeAlertTab === "no" ? " active-no" : "");
+      btnUn.className = "atab" + (activeAlertTab === "unrec" ? " active-unrec" : "");
+    }
+
+    function toggleAlertBody() {
+      alertCollapsed = !alertCollapsed;
+      document.getElementById("alert-body").style.display = alertCollapsed ? "none" : "block";
+      document.getElementById("alertToggleBtn").textContent = alertCollapsed ? "Show" : "Hide";
+    }
+
+    function renderLiveAlert() {
+      if (!liveAlertData || !liveAlertData.classes) return;
+      const filterCls = document.getElementById("alert-class-filter").value;
+      const container = document.getElementById("alert-list");
+      let html = "";
+
+      liveAlertData.classes.forEach(cls => {
+        if (filterCls !== "ALL" && cls.name !== filterCls) return;
+        const list = activeAlertTab === "no" ? (cls.absent || []) : (cls.unrecorded || []);
+        if (!list.length) return;
+
+        html += '<div class="alert-group"><div class="alert-cls-hdr">🏫 ' + escapeHtml(cls.name) + ' (' + list.length + ')</div>';
+        list.forEach(st => {
+          const pillCls = activeAlertTab === "no" ? "subjs-no" : "subjs-unrec";
+          const labelPrefix = activeAlertTab === "no" ? "NO: " : "Missing: ";
+          html +=
+            '<div class="alert-row">' +
+              '<span class="alert-st-name">' + escapeHtml(st.nama) + '</span>' +
+              '<span class="alert-subjs ' + pillCls + '">' + labelPrefix + escapeHtml((st.subjects || []).join(", ")) + '</span>' +
+            '</div>';
+        });
+        html += '</div>';
+      });
+
+      container.innerHTML = html || '<div class="alert-empty">✅ No students in this category.</div>';
+    }
+
+    // ---------------- DEFAULT CONFIG ----------------
     const DEFAULT_CONFIG = {
       title: "Jhenaidah Farukiye Smart Madrasha",
       subtitle: "Academic Management & Attendance Portal",
-      logoUrl: "",
+      logoUrl: "icon-192.png",
       home: {
         heroTitle: "Welcome to Jhenaidah Farukiye",
         heroBgUrl: "banner.jpg"
@@ -745,17 +821,13 @@
         { name: "CLASS 10", sub: "Daily Attendance", icon: "10", url: SCRIPT_URL + "?kelas=CLASS 10", external: false },
         { name: "CLASS 11", sub: "Daily Attendance", icon: "11", url: SCRIPT_URL + "?kelas=CLASS 11", external: false }
       ],
-      programs: [
-        { name: "Class Schedule", sub: "Weekly Timetable", icon: "📅", url: SCRIPT_URL, external: false },
-        { name: "Academic Calendar", sub: "School Programs", icon: "🗓️", url: SCRIPT_URL, external: false }
-      ],
       dashboard: [
-        { name: "Admin Control Center", sub: "Absence, Missing, PDF & Notice", icon: "🛡️", url: SCRIPT_URL + "?page=dashboard", external: false },
-        { name: "Google Sheet Database", sub: "Open Latest Sheet", icon: "📑", url: SHEET_URL, external: true }
+        { name: "Admin Control Center", sub: "Absence, Missing, Programs & PDF", icon: "🛡️", url: SCRIPT_URL + "?page=dashboard", external: false },
+        { name: "Google Sheet Database", sub: "Open Latest Attendance Sheet", icon: "📑", url: SHEET_URL, external: true }
       ]
     };
 
-    let config = JSON.parse(localStorage.getItem("jsaf_portal_config_v8")) || JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    let config = JSON.parse(localStorage.getItem("jsaf_portal_config_v10")) || JSON.parse(JSON.stringify(DEFAULT_CONFIG));
     if (!config.quotes || !Array.isArray(config.quotes) || config.quotes.length === 0) {
       config.quotes = JSON.parse(JSON.stringify(DEFAULT_CONFIG.quotes));
     }
@@ -827,9 +899,7 @@
     function resetQuoteTimer() {
       if (quoteTimer) clearInterval(quoteTimer);
       if (config.quotes && config.quotes.length > 1) {
-        quoteTimer = setInterval(() => {
-          changeQuote(1);
-        }, 7000);
+        quoteTimer = setInterval(() => changeQuote(1), 7000);
       }
     }
 
@@ -838,9 +908,17 @@
       document.getElementById("site-subtitle").textContent = config.subtitle;
       document.title = config.title;
 
-      const logoEl = document.getElementById("logo-container");
+      // Cleanly update logo or restore placeholder emoji
+      const logoSlot = document.getElementById("logo-slot");
       if (config.logoUrl && config.logoUrl.trim() !== "") {
-        logoEl.outerHTML = `<img id="logo-container" src="${config.logoUrl}" alt="Logo">`;
+        logoSlot.innerHTML = "";
+        const img = document.createElement("img");
+        img.src = config.logoUrl.trim();
+        img.alt = "Logo";
+        img.onerror = () => { logoSlot.textContent = "🎓"; };
+        logoSlot.appendChild(img);
+      } else {
+        logoSlot.textContent = "🎓";
       }
 
       document.getElementById("hero-title").textContent = config.home.heroTitle;
@@ -857,6 +935,12 @@
       switchTab(currentTab);
     }
 
+    function openHomeworkModule() {
+      let url = SCRIPT_URL + "?page=homework";
+      if (adminToken) url += "&token=" + encodeURIComponent(adminToken);
+      openViewer("Homework Monitor", url);
+    }
+
     function switchTab(tab) {
       currentTab = tab;
       const homeSec = document.getElementById("home-section");
@@ -871,11 +955,7 @@
       homeSec.style.display = "none";
       listSec.style.display = "block";
 
-      const titles = {
-        attendance: "Attendance",
-        programs: "Programs",
-        dashboard: "Admin Dashboard"
-      };
+      const titles = { attendance: "Take Attendance", dashboard: "Admin Dashboard" };
       document.getElementById("current-section-title").textContent = titles[tab] || tab;
 
       const container = document.getElementById("card-container");
@@ -885,23 +965,27 @@
       items.forEach((item, idx) => {
         const card = document.createElement("div");
         card.className = "card";
-        card.style.animationDelay = (idx * 0.06) + "s";
+        card.style.animationDelay = (idx * 0.05) + "s";
         card.onclick = () => {
           if (item.external || (item.url && item.url.includes("docs.google.com/spreadsheets"))) {
             const targetUrl = (tab === "dashboard" && item.url.includes("docs.google.com/spreadsheets")) ? latestSheetUrl : item.url;
             window.open(targetUrl, "_blank");
           } else {
-            openViewer(item.name, item.url);
+            let finalUrl = item.url;
+            if (tab === "dashboard" && adminToken && finalUrl.includes("page=dashboard")) {
+              finalUrl += (finalUrl.includes("?") ? "&" : "?") + "token=" + encodeURIComponent(adminToken);
+            }
+            openViewer(item.name, finalUrl);
           }
         };
 
         const isImg = item.icon && (item.icon.startsWith("http") || item.icon.startsWith("data:") || item.icon.endsWith(".png") || item.icon.endsWith(".jpg"));
-        const iconHtml = isImg ? `<img src="${item.icon}" alt="">` : (item.icon || "📘");
+        const iconHtml = isImg ? `<img src="${escapeHtml(item.icon)}" alt="">` : escapeHtml(item.icon || "📘");
 
         card.innerHTML = `
           <div class="card-icon">${iconHtml}</div>
-          <div class="card-title">${item.name}</div>
-          <div class="card-sub">${item.sub || ""}</div>
+          <div class="card-title">${escapeHtml(item.name)}</div>
+          <div class="card-sub">${escapeHtml(item.sub || "")}</div>
         `;
         container.appendChild(card);
       });
@@ -926,44 +1010,110 @@
     function closeViewer() {
       document.getElementById("app-viewer").style.display = "none";
       document.getElementById("app-iframe").src = "";
+      // Refresh Live Alert when returning to home from attendance
+      loadLiveAlert();
+    }
+
+    // ---------------- SERVER-VERIFIED 4-DIGIT OTP PIN ----------------
+    const otpInputs = document.querySelectorAll("#portalOtpRow .otp-digit");
+    otpInputs.forEach((inp, idx) => {
+      inp.addEventListener("input", () => {
+        inp.value = inp.value.replace(/\D/g, "").slice(0, 1);
+        if (inp.value && idx < otpInputs.length - 1) otpInputs[idx + 1].focus();
+        if (idx === otpInputs.length - 1 && getPortalOtp().length === 4) verifyPin();
+      });
+      inp.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !inp.value && idx > 0) otpInputs[idx - 1].focus();
+        if (e.key === "Enter") verifyPin();
+      });
+    });
+
+    function getPortalOtp() {
+      let s = "";
+      otpInputs.forEach(i => { s += i.value; });
+      return s;
+    }
+
+    function executeAdminAction(action) {
+      if (action === "dashboard") {
+        switchTab("dashboard");
+      } else {
+        openAdminSettings();
+      }
+    }
+
+    function requestAdminAccess(action) {
+      pendingPinAction = action;
+      if (adminToken) {
+        fetch(SCRIPT_URL + "?page=validateToken&token=" + encodeURIComponent(adminToken))
+          .then(res => res.json())
+          .then(data => {
+            if (data && data.ok) {
+              executeAdminAction(action);
+            } else {
+              adminToken = "";
+              sessionStorage.removeItem("jsaf_admin_token");
+              openPinModal(action);
+            }
+          })
+          .catch(() => openPinModal(action));
+      } else {
+        openPinModal(action);
+      }
     }
 
     function openPinModal(action) {
       pendingPinAction = action;
-      const inp = document.getElementById("pin-input");
-      inp.value = "";
-      inp.placeholder = "Enter PIN";
-      inp.classList.remove("shake-box");
+      otpInputs.forEach(i => { i.value = ""; });
+      document.getElementById("pin-error").textContent = "";
+      document.getElementById("portalOtpRow").classList.remove("shake-box");
       document.getElementById("pin-modal").style.display = "flex";
-      setTimeout(() => inp.focus(), 100);
+      setTimeout(() => otpInputs[0].focus(), 100);
     }
 
     function verifyPin() {
-      const inp = document.getElementById("pin-input");
-      if (inp.value === ADMIN_PIN) {
-        closeModal("pin-modal");
-        if (pendingPinAction === "dashboard") {
-          switchTab("dashboard");
-        } else {
-          openAdminSettings();
-        }
-      } else {
-        inp.classList.remove("shake-box");
-        void inp.offsetWidth;
-        inp.classList.add("shake-box");
-        inp.value = "";
-        inp.placeholder = "Wrong PIN! Try again";
+      const pin = getPortalOtp();
+      if (pin.length < 4) {
+        document.getElementById("pin-error").textContent = "Please enter all 4 digits.";
+        return;
       }
-    }
+      const btn = document.getElementById("btnVerifyPin");
+      btn.disabled = true;
+      btn.textContent = "Verifying with server...";
+      document.getElementById("pin-error").textContent = "";
 
-    document.getElementById("pin-input").addEventListener("keypress", function(e) {
-      if (e.key === "Enter") verifyPin();
-    });
+      fetch(SCRIPT_URL + "?page=verifyPin&pin=" + encodeURIComponent(pin))
+        .then(res => res.json())
+        .then(data => {
+          btn.disabled = false;
+          btn.textContent = "Unlock Admin Session";
+          if (data && data.ok && data.token) {
+            adminToken = data.token;
+            sessionStorage.setItem("jsaf_admin_token", adminToken);
+            closeModal("pin-modal");
+            executeAdminAction(pendingPinAction);
+          } else {
+            const row = document.getElementById("portalOtpRow");
+            row.classList.remove("shake-box");
+            void row.offsetWidth;
+            row.classList.add("shake-box");
+            otpInputs.forEach(i => { i.value = ""; });
+            otpInputs[0].focus();
+            document.getElementById("pin-error").textContent = "Incorrect Admin PIN. Try again.";
+          }
+        })
+        .catch(() => {
+          btn.disabled = false;
+          btn.textContent = "Unlock Admin Session";
+          document.getElementById("pin-error").textContent = "Unable to reach server. Check your connection.";
+        });
+    }
 
     function closeModal(id) {
       document.getElementById(id).style.display = "none";
     }
 
+    // ---------------- ADMIN SETTINGS MODAL ----------------
     function openAdminSettings() {
       document.getElementById("edit-title").value = config.title;
       document.getElementById("edit-logo").value = config.logoUrl || "";
@@ -971,7 +1121,6 @@
       document.getElementById("edit-hero-bg").value = config.home.heroBgUrl || "";
       renderEditQuotes();
       renderEditList("attendance");
-      renderEditList("programs");
       renderEditList("dashboard");
       document.getElementById("admin-modal").style.display = "flex";
     }
@@ -982,15 +1131,29 @@
       config.quotes.forEach((q, idx) => {
         const row = document.createElement("div");
         row.className = "edit-item-row";
-        row.innerHTML = `
-          <textarea rows="2" placeholder="Quote text..." style="width:100%; padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.84rem;" onchange="config.quotes[${idx}].text=this.value">${q.text}</textarea>
-          <div class="edit-item-top">
-            <input type="text" value="${q.author}" placeholder="— Author Name" onchange="config.quotes[${idx}].author=this.value">
-            <button class="mini-btn" onclick="moveQuote(${idx}, -1)">▲</button>
-            <button class="mini-btn" onclick="moveQuote(${idx}, 1)">▼</button>
-            <button class="mini-btn del" onclick="deleteQuote(${idx})">✕</button>
-          </div>
-        `;
+
+        const ta = document.createElement("textarea");
+        ta.rows = 2;
+        ta.placeholder = "Quote text...";
+        ta.style.cssText = "width:100%; padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.84rem;";
+        ta.value = q.text;
+        ta.onchange = () => { config.quotes[idx].text = ta.value; };
+
+        const top = document.createElement("div");
+        top.className = "edit-item-top";
+
+        const authInp = document.createElement("input");
+        authInp.type = "text";
+        authInp.placeholder = "— Author Name";
+        authInp.value = q.author;
+        authInp.onchange = () => { config.quotes[idx].author = authInp.value; };
+
+        const btnUp = document.createElement("button"); btnUp.className = "mini-btn"; btnUp.textContent = "▲"; btnUp.onclick = () => moveQuote(idx, -1);
+        const btnDn = document.createElement("button"); btnDn.className = "mini-btn"; btnDn.textContent = "▼"; btnDn.onclick = () => moveQuote(idx, 1);
+        const btnDl = document.createElement("button"); btnDl.className = "mini-btn del"; btnDl.textContent = "✕"; btnDl.onclick = () => deleteQuote(idx);
+
+        top.append(authInp, btnUp, btnDn, btnDl);
+        row.append(ta, top);
         box.appendChild(row);
       });
     }
@@ -1003,17 +1166,12 @@
     function moveQuote(idx, dir) {
       const target = idx + dir;
       if (target < 0 || target >= config.quotes.length) return;
-      const temp = config.quotes[idx];
-      config.quotes[idx] = config.quotes[target];
-      config.quotes[target] = temp;
+      [config.quotes[idx], config.quotes[target]] = [config.quotes[target], config.quotes[idx]];
       renderEditQuotes();
     }
 
     function deleteQuote(idx) {
-      if (config.quotes.length <= 1) {
-        alert("At least one quote must remain.");
-        return;
-      }
+      if (config.quotes.length <= 1) { alert("At least one quote must remain."); return; }
       config.quotes.splice(idx, 1);
       renderEditQuotes();
     }
@@ -1021,19 +1179,34 @@
     function renderEditList(type) {
       const box = document.getElementById("edit-" + type + "-list");
       box.innerHTML = "";
-      config[type].forEach((item, idx) => {
+      (config[type] || []).forEach((item, idx) => {
         const row = document.createElement("div");
         row.className = "edit-item-row";
-        row.innerHTML = `
-          <div class="edit-item-top">
-            <input type="text" value="${item.name}" placeholder="Name" onchange="config['${type}'][${idx}].name=this.value">
-            <input type="text" value="${item.icon}" placeholder="Icon/URL" style="max-width:95px;" onchange="config['${type}'][${idx}].icon=this.value">
-            <button class="mini-btn" onclick="moveItem('${type}', ${idx}, -1)">▲</button>
-            <button class="mini-btn" onclick="moveItem('${type}', ${idx}, 1)">▼</button>
-            <button class="mini-btn del" onclick="deleteItem('${type}', ${idx})">✕</button>
-          </div>
-          <input type="text" value="${item.url}" placeholder="Link URL" style="padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.8rem;" onchange="config['${type}'][${idx}].url=this.value">
-        `;
+
+        const top = document.createElement("div");
+        top.className = "edit-item-top";
+
+        const nameInp = document.createElement("input");
+        nameInp.type = "text"; nameInp.placeholder = "Name"; nameInp.value = item.name;
+        nameInp.onchange = () => { config[type][idx].name = nameInp.value; };
+
+        const iconInp = document.createElement("input");
+        iconInp.type = "text"; iconInp.placeholder = "Icon/URL"; iconInp.style.maxWidth = "95px"; iconInp.value = item.icon;
+        iconInp.onchange = () => { config[type][idx].icon = iconInp.value; };
+
+        const btnUp = document.createElement("button"); btnUp.className = "mini-btn"; btnUp.textContent = "▲"; btnUp.onclick = () => moveItem(type, idx, -1);
+        const btnDn = document.createElement("button"); btnDn.className = "mini-btn"; btnDn.textContent = "▼"; btnDn.onclick = () => moveItem(type, idx, 1);
+        const btnDl = document.createElement("button"); btnDl.className = "mini-btn del"; btnDl.textContent = "✕"; btnDl.onclick = () => deleteItem(type, idx);
+
+        top.append(nameInp, iconInp, btnUp, btnDn, btnDl);
+
+        const urlInp = document.createElement("input");
+        urlInp.type = "text"; urlInp.placeholder = "Link URL";
+        urlInp.style.cssText = "padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.8rem;";
+        urlInp.value = item.url;
+        urlInp.onchange = () => { config[type][idx].url = urlInp.value; };
+
+        row.append(top, urlInp);
         box.appendChild(row);
       });
     }
@@ -1041,9 +1214,7 @@
     function moveItem(type, idx, dir) {
       const target = idx + dir;
       if (target < 0 || target >= config[type].length) return;
-      const temp = config[type][idx];
-      config[type][idx] = config[type][target];
-      config[type][target] = temp;
+      [config[type][idx], config[type][target]] = [config[type][target], config[type][idx]];
       renderEditList(type);
     }
 
@@ -1062,7 +1233,7 @@
       config.logoUrl = document.getElementById("edit-logo").value;
       config.home.heroTitle = document.getElementById("edit-hero-title").value;
       config.home.heroBgUrl = document.getElementById("edit-hero-bg").value;
-      localStorage.setItem("jsaf_portal_config_v8", JSON.stringify(config));
+      localStorage.setItem("jsaf_portal_config_v10", JSON.stringify(config));
       renderPortal();
       closeModal("admin-modal");
       alert("Changes saved on this device!");
@@ -1072,12 +1243,13 @@
       saveAdminChanges();
       const text = "const DEFAULT_CONFIG = " + JSON.stringify(config, null, 2) + ";";
       navigator.clipboard.writeText(text).then(() => {
-        alert("Config copied! Paste it to replace DEFAULT_CONFIG in GitHub index.html to make it permanent for all users.");
+        alert("Config copied! Paste it to replace DEFAULT_CONFIG in GitHub index.html to apply permanently for all users.");
       });
     }
 
     initGoldParticles();
     renderPortal();
+    loadLiveAlert();
   </script>
 </body>
 </html>
